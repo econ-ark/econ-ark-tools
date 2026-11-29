@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.0.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.1.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -407,9 +407,9 @@
 \newcommand{\netWorth}{\mathsf{n}}
 \newcommand{\NetWorth}{\mathsf{N}}
 \newcommand{\EEndMap}{{\mathsf{E}}}
-\newcommand{\CEndFunc}{{\CFunc_{\cntn}}}
-\newcommand{\cEndFunc}{{\cFunc_{\cntn}}}
-\newcommand{\hNrmEnd}{{\hNrm_{\cntn}}}
+\newcommand{\CEndFunc}{{\CCntn}}
+\newcommand{\cEndFunc}{{\cCntn}}
+\newcommand{\hNrmEnd}{{\hNrmCntn}}
 \newcommand{\uFuncInv}{\uFunc^{-1}}
 \newcommand{\muFuncInv}{{(\uFunc^{\prime})}^{-1}}
 \newcommand{\HARKdocs}{documentation}
@@ -492,7 +492,7 @@
 \newcommand{\cGap}{\nabla}
 \newcommand{\cLocusSlope}{\mathfrak{z}}
 \newcommand{\WGroShortfall}{\mathfrak{a}}
-\newcommand{\vEndFunc}{{\vFunc_{\cntn}}}
+\newcommand{\vEndFunc}{{\vCntn}}
 \newcommand{\vMultUnemp}{\mathfrak{v}}
 \newcommand{\PIHMPC}{\varkappa}
 \newcommand{\uPPP}{\mathrm{u}^{\prime\prime\prime}}
@@ -557,7 +557,10 @@
 \newcommand{\vArvlNxt}{\vFunc_{\ArvlNxt}}
 \newcommand{\vDcsn}{\vFunc_{\Dcsn}}
 \newcommand{\vCntn}{\vFunc_{\Cntn}}
+\newcommand{\VCntn}{\VFunc_{\Cntn}}
 \newcommand{\cCntn}{\cFunc_{\Cntn}}
+\newcommand{\CCntn}{\CFunc_{\Cntn}}
+\newcommand{\hNrmCntn}{\hNrm_{\Cntn}}
 \newcommand{\ExCntn}{\Ex_{\Cntn}}
 \newcommand{\ExDcsn}{\Ex_{\Dcsn}}
 \newcommand{\ExArvl}{\Ex_{\Arvl}}

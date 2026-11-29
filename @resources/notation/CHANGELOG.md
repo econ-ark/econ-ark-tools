@@ -3,6 +3,25 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.1.0 — 2026-11-28
+
+MINOR: the end-of-period macros take the stage notation's names, ending in Cntn. Nothing prints differently and
+nothing is removed: the old names stay as retired aliases.
+- **`\hNrmCntn`** (h_≻) is end-of-period human wealth's macro; `\hNrmEnd` is a retired alias.
+- **`\vCntn`** (v_≻), the shortcuts' name already, is the end-of-period value function's macro; `\vEndFunc` is a
+  retired alias.
+- **New rows:** `\cCntn` (c_≻), the consumed function; `\CCntn` (C_≻) and `\VCntn` (V_≻), the capitals.
+  `\cEndFunc` and `\CEndFunc` stay in `econark-shortcuts.sty` as retired aliases. No shared file defined
+  `\VEndFunc`, so it has no alias.
+- The …Cntn macros are unbraced, as `\vCntn` always was: `\cCntn^{a}` stacks the superscript over the mark, and a
+  period index is written out, `\cFunc_{\cntn,t}`. The retired aliases are braced, so an older `\cEndFunc_{t}`
+  still compiles. They go once no maintained document writes them (SolvingMicroDSOPs still does).
+
+The owner, in the cc_econ-ark-tools session on ccarroll (as relayed), 15:25:07 EST: "we should retire \vEndFunc and
+\CEndFunc and \VEndFunc and \cEndFunc in favor of \vCntn and \CCntn and \VCntn and \cCntn"; in this session,
+19:15:36 EST, giving this session the work; 19:21:20 EST, choosing "Keep as aliases", "Rename to \hNrmCntn" and
+"Push and merge on green".
+
 ## v15.0.0 — 2026-11-28
 
 MAJOR: four existing prints change. End-of-period objects carry the subscript ≻ (`\succ`, the shortcuts'

@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.0.0. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.1.0. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -410,9 +410,9 @@ project:
     '\netWorth': '\mathsf{n}'
     '\NetWorth': '\mathsf{N}'
     '\EEndMap': '{\mathsf{E}}'
-    '\CEndFunc': '{\CFunc_{\cntn}}'
-    '\cEndFunc': '{\cFunc_{\cntn}}'
-    '\hNrmEnd': '{\hNrm_{\cntn}}'
+    '\CEndFunc': '{\CCntn}'
+    '\cEndFunc': '{\cCntn}'
+    '\hNrmEnd': '{\hNrmCntn}'
     '\uFuncInv': '\uFunc^{-1}'
     '\muFuncInv': '{(\uFunc^{\prime})}^{-1}'
     '\HARKdocs': 'documentation'
@@ -495,7 +495,7 @@ project:
     '\cGap': '\nabla'
     '\cLocusSlope': '\mathfrak{z}'
     '\WGroShortfall': '\mathfrak{a}'
-    '\vEndFunc': '{\vFunc_{\cntn}}'
+    '\vEndFunc': '{\vCntn}'
     '\vMultUnemp': '\mathfrak{v}'
     '\PIHMPC': '\varkappa'
     '\uPPP': '\mathrm{u}^{\prime\prime\prime}'
@@ -560,7 +560,10 @@ project:
     '\vArvlNxt': '\vFunc_{\ArvlNxt}'
     '\vDcsn': '\vFunc_{\Dcsn}'
     '\vCntn': '\vFunc_{\Cntn}'
+    '\VCntn': '\VFunc_{\Cntn}'
     '\cCntn': '\cFunc_{\Cntn}'
+    '\CCntn': '\CFunc_{\Cntn}'
+    '\hNrmCntn': '\hNrm_{\Cntn}'
     '\ExCntn': '\Ex_{\Cntn}'
     '\ExDcsn': '\Ex_{\Dcsn}'
     '\ExArvl': '\Ex_{\Arvl}'
