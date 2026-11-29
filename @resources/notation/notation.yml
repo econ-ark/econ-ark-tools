@@ -20,8 +20,11 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.1.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  version: 15.1.1       # SemVer: MAJOR = change to an existing rendering/meaning;
   updated: 2026-11-28   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.1.1: \DiscFacMaxGICTBS's gloss corrected: the GIC-TBS is the condition for
+                        #        the Δc^e = 0 locus to exist and slope upward, not for a solution
+                        #        (owner, 2026-11-22)
                         # 15.1.0: the …Cntn names are the registry's: \hNrmCntn, \vCntn, and new rows
                         #        \cCntn, \CCntn, \VCntn; \hNrmEnd and \vEndFunc are retired aliases
                         #        (owner, 2026-11-28); nothing prints differently
@@ -1272,7 +1275,7 @@ symbols:
     ruling: {date: 2026-11-18, source: "owner, in the cc:course-choice session (as relayed by that session, from ccarroll; not checkable from jhu-dell), 2026-11-18 23:03:12 EST: 'I accept all of your recommendations', and 23:03:18 EST: 'implement them'; recommendation 18 reads 'one registry batch: TractableBufferStock's own objects (its page's 36 and its handout's 49 overlap), with \\vEndFunc and \\PIHMPC'. Rows proposed by cc:course-choice (llorracc/workspace-course-choice 7190e07, notation/registry-changes-2026-11-18_TractableBufferStock.md); merged under the owner's 2026-11-17 20:18:01 EST '3. yes, merge' (registry PRs that add the course's proposed rows merge once CI passes)", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
 
   discount-factor-max-gic-tbs:
-    gloss: "the largest discount factor for which the GIC-TBS holds: below it the model has a solution"
+    gloss: "the largest discount factor for which the GIC-TBS holds: below it, given the RIC, the Δc^e = 0 locus exists and slopes upward (gloss corrected in v15.1.1)"
     define: "β̄_TBS = G̊^ϱ/(R(1 − ℧))"
     latex: {macro: '\DiscFacMaxGICTBS', expansion: '\bar{\DiscFac}_{\text{TBS}}'}
     unicode: 'β̄_TBS'
