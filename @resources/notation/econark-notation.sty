@@ -1,4 +1,4 @@
-% econark-notation.sty — AUTO-GENERATED from notation.yml v15.0.0. DO NOT EDIT.
+% econark-notation.sty — AUTO-GENERATED from notation.yml v15.1.0. DO NOT EDIT.
 % Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 % Uses \providecommand: defers to any macro already defined (e.g. by
 % econark-shortcuts.sty). Load alone/first for the registry's base dialect.
@@ -23,6 +23,8 @@
 \providecommand{\qLo}{q_{0}}  % constraint-end-exponent
 \providecommand{\cNrmE}{c^{\EmpLbl}}  % consumption-employed
 \providecommand{\cFunc}{\mathrm{c}}  % consumption-function
+\providecommand{\cCntn}{\mathrm{c}_{\succ}}  % consumption-function-end-of-period
+\providecommand{\CCntn}{\mathrm{C}_{\succ}}  % consumption-function-end-of-period-capital
 \providecommand{\cGap}{\nabla}  % consumption-gap-unemployment
 \providecommand{\cLocusSlope}{\mathfrak{z}}  % consumption-locus-slope
 \providecommand{\cNrmNxt}{c\Nxt}  % consumption-next
@@ -61,7 +63,8 @@
 \providecommand{\hCapAvg}{\hCap_{\mathrm{a}}}  % human-capital-average
 \providecommand{\hCapProd}{\phi}  % human-capital-productivity
 \providecommand{\hNrm}{h}  % human-wealth
-\providecommand{\hNrmEnd}{{\hNrm_{\succ}}}  % human-wealth-end-of-period
+\providecommand{\hNrmCntn}{\hNrm_{\succ}}  % human-wealth-end-of-period
+\providecommand{\hNrmEnd}{{\hNrmCntn}}  % human-wealth-end-of-period-retired-name
 \providecommand{\hNrmOpt}{\bar{h}}  % human-wealth-optimist
 \providecommand{\hNrmPes}{\underline{h}}  % human-wealth-pessimist
 \providecommand{\IncUnemp}{\xi_{\mathrm{u}}}  % income-unemployed
@@ -158,7 +161,9 @@
 \providecommand{\vacFillPrb}{\mathrm{fill}}  % vacancy-fill-probability
 \providecommand{\vNrmE}{v^{\EmpLbl}}  % value-employed
 \providecommand{\VFuncCts}{\mathcal{V}}  % value-function-continuous
-\providecommand{\vEndFunc}{{\mathrm{v}_{\succ}}}  % value-function-end-of-period
+\providecommand{\vCntn}{\mathrm{v}_{\succ}}  % value-function-end-of-period
+\providecommand{\VCntn}{\mathrm{V}_{\succ}}  % value-function-end-of-period-capital
+\providecommand{\vEndFunc}{{\vCntn}}  % value-function-end-of-period-retired-name
 \providecommand{\vMultUnemp}{\mathfrak{v}}  % value-multiplier-unemployed
 \providecommand{\vTrgNrm}{\hat{v}}  % value-target
 \providecommand{\WGroFac}{\mathrm{G}}  % wage-growth
