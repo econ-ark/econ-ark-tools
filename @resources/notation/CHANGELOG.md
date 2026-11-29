@@ -3,6 +3,18 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.1.1 — 2026-11-28
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\DiscFacMaxGICTBS`, β̄_TBS.** Its gloss said "below it the model has a solution", as if the bound were a
+  condition for a solution. It is not: given the RIC, the employed consumer's consumption function exists where
+  the GIC-TBS fails (β ≥ β̄_TBS), because G̊ < R there, so human wealth is finite even if income grew by G̊
+  forever (TractableBufferStock's appendix, "The Δc^e = 0 Locus Exists Under the Weaker GIC-TBS"). The GIC-TBS
+  is the condition for the Δc^e = 0 locus to exist and slope upward, and the gloss now says that. The owner, in
+  the cc:course-choice session (as relayed by it), 2026-11-22 21:02:57 EST, choosing from a menu: "Fix the
+  gloss; keep the label (Recommended)". The label, TractableBufferStock's `eq:GICExistsSoln`, keeps its name.
+  As for capital-share's gloss in v14.2.0, the gloss says when it changed and the row's 2026-11-18 ruling stays.
+
 ## v15.1.0 — 2026-11-28
 
 MINOR: the end-of-period macros take the stage notation's names, ending in Cntn. Nothing prints differently and
