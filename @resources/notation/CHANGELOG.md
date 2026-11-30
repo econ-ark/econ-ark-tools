@@ -3,6 +3,28 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.2.0 — 2026-11-30
+
+MINOR: rule C (shape) stated strictly, as a new convention in `terminology.yml` and in the
+`function-vs-quantity-convention` row's gloss. Nothing prints differently.
+- **The rule:** the shape follows what the object is in the model, never how a page happens to write it. A function
+  of the state is upright (or takes its letter's listed exception) and is written with its argument or (·); a
+  number is italic. A function written without its argument is fixed by writing the argument, never by switching
+  to a number's macro. A number's macro (`\vNrm`, `\vLvl`, `\VNrm`, `\VLvl`) is only for a value at a point, and
+  the page says what it is the value of. When unsure, ask the owner; never guess toward italic.
+- **The carve-out narrowed to Greek.** The row's sentence "A letter that names ONLY a function needs no upright form
+  (the gap g, Greek functions)" now says a Latin letter naming a function is upright even when it names nothing
+  else; a Greek one prints bold (rule C's exception: `\MPCFunc`, `\chiFunc`). Its Latin example, the gap g, left the
+  registry in v5.0.0, and the owner's words name no Latin exception ("functions are upright Roman letters").
+- **Why:** a critique of the course's BlanchardFiniteHorizon chapter, which writes its value function without an
+  argument (`\VFunc_{t} = max{…}`), proposed the italic number `\VNrm_{t}`, and it was taken. The owner, in the
+  cc:course-choice session (as relayed by it, from ccarroll), 2026-11-30 11:13:23 EST: "S3: Our universal
+  notational convention is that functions are upright Roman letters, and quantities are italic.  Your change makes
+  the value function render as a scalar quantity instead of a function.  Wherever that notational convention is
+  set, reinforce the strictness with which we want to implement it, so this kind of mistake will be less likely in
+  the future." Adopted here: the owner, in the econ-ark-tools session, typed before 12:09:30 EST, answering whether to
+  commit, push and merge v15.2.0: "yes".
+
 ## v15.1.2 — 2026-11-30
 
 PATCH: one gloss corrected. Nothing prints differently.
