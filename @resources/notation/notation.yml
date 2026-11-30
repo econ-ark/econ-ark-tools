@@ -20,8 +20,10 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.1.1       # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-11-28   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.1.2       # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-11-30   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.1.2: \balGroEndog's gloss corrected: without labor income (Rebelo's 𝖠𝒌)
+                        #        𝗀 < 𝗋 is the RIC; with it, also finite human wealth (owner, 2026-11-30)
                         # 15.1.1: \DiscFacMaxGICTBS's gloss corrected: the GIC-TBS is the condition for
                         #        the Δc^e = 0 locus to exist and slope upward, not for a solution
                         #        (owner, 2026-11-22)
@@ -1016,7 +1018,7 @@ symbols:
     ruling: {date: 2026-11-18, source: "owner, in the cc:course-choice session (as relayed by that session, from ccarroll), typed 2026-11-18: 07:04:39 EST '1. Let's use your \\Knwl for knowledge and use the 𝒦 for it.'; 07:06:24 EST '2. I don't want to use $\\gamma$ for the growth rate.  We should use one of the variants of G/g we are already using, though we should give it a new name like \\EndogGro for the upper case and \\endGro for the lower case'; 07:12:05 EST 'I do not want a table of parameters just for the module; I want you to consult with jd_econ-ark-tools to add any new notation you need to the global registry.' Rows proposed by the econ-ark-tools session and adopted by cc:course-choice (2026-11-18); merged under the owner's 2026-11-17 20:18:01 EST '3. yes, merge' (registry PRs that add the course's proposed rows merge once CI passes). The names: owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), typed 2026-11-18 11:59:57 EST: 'ah, right, so lets make it \\BalGroEndog and \\balGroEndog', the upper-case name for the factor (𝖦) and the lower-case for the rate (𝗀), as his 07:06:24 words paired them. It replaces his 09:04:20 EST names in the book session (as relayed), 'Names: \\EndogGro and \\endogGro': LaTeX's \\newcommand refuses any name that begins with end", rationale: "a variant of G/g already in use, under a new name (his 07:06:24 words)"}
 
   growth-rate-endogenous:
-    gloss: "the growth rate on an endogenous-growth model's balanced growth path, which the model determines: the common growth rate of consumption and capital, 𝗀 = ċ/c = k̇/k. The models stay well defined when 𝗀 < 𝗋, the perfect-foresight chapter's finite-human-wealth form; so it prints as the permanent-income growth rate (\\PermGroRte) on purpose"
+    gloss: "the growth rate on an endogenous-growth model's balanced growth path, which the model determines: the common growth rate of consumption and capital, 𝗀 = ċ/c = k̇/k. The models stay well defined when 𝗀 < 𝗋. Where there is no labor income (the Rebelo 𝖠𝒌 model, where 𝗀 = ϱ⁻¹(𝗋 − ϑ)), that is the return impatience condition (RIC); where there is, it is also the perfect-foresight chapter's finite-human-wealth form, which is why it prints as the permanent-income growth rate (\\PermGroRte) on purpose (gloss corrected in v15.1.2)"
     define: "𝗀 = ċ/c = k̇/k on the balanced growth path; 𝖦 = 1 + 𝗀"
     latex: {macro: '\balGroEndog', expansion: '\mathsf{g}'}
     unicode: '𝗀'

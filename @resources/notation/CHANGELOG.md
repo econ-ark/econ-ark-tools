@@ -3,6 +3,16 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.1.2 — 2026-11-30
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\balGroEndog`, 𝗀.** Its gloss tied 𝗀 < 𝗋 to finite human wealth alone ("the perfect-foresight chapter's
+  finite-human-wealth form"). The Rebelo 𝖠𝒌 model has no labor income, so no human wealth; there 𝗀 < 𝗋, with
+  𝗀 = ϱ⁻¹(𝗋 − ϑ), is the return impatience condition (RIC), as the RebeloAK chapter names it. Where there is labor
+  income, 𝗀 < 𝗋 is also the finite-human-wealth condition, which is why 𝗀 prints as `\PermGroRte` does. Found in
+  the RebeloAK handout's revival (item A4 of its critique). The owner, in the cc:course-choice session (as relayed
+  by it, from ccarroll), 2026-11-30 10:36:31 EST: "A4. good". The row's 2026-11-18 ruling stays as it is.
+
 ## v15.1.1 — 2026-11-28
 
 PATCH: one gloss corrected. Nothing prints differently.
