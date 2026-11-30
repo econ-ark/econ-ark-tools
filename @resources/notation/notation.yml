@@ -20,8 +20,11 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.1.2       # SemVer: MAJOR = change to an existing rendering/meaning;
+  version: 15.2.0       # SemVer: MAJOR = change to an existing rendering/meaning;
   updated: 2026-11-30   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.2.0: rule C stated strictly: functions upright with their argument, never a
+                        #        number's macro; ask when unsure; the function-only carve-out narrowed to Greek (owner,
+                        #        2026-11-30); nothing prints differently
                         # 15.1.2: \balGroEndog's gloss corrected: without labor income (Rebelo's 𝖠𝒌)
                         #        𝗀 < 𝗋 is the RIC; with it, also finite human wealth (owner, 2026-11-30)
                         # 15.1.1: \DiscFacMaxGICTBS's gloss corrected: the GIC-TBS is the condition for
@@ -520,7 +523,7 @@ symbols:
     unicode: 'o_t'
 
   function-vs-quantity-convention:
-    gloss: "ruling 9 v2, as amended 2026-07-17: a function whose letter also names a quantity is UPRIGHT with its argument (BST's \\cFunc convention — \\cFunc(m), \\psavFunc(m), \\bufAdjFunc(o), \\uFunc); the italic letters are the quantities. A letter that names ONLY a function needs no upright form (the gap g, Greek functions). Primes are reserved for differentiation, on upright letters only; path equations date every variable, function equations keep the state bare and date the function. The 'dual-guise' framing is PROHIBITED (owner, 2026-07-17) — state the convention concretely"
+    gloss: "ruling 9 v2, as amended 2026-07-17: a function whose letter also names a quantity is UPRIGHT with its argument (BST's \\cFunc convention — \\cFunc(m), \\psavFunc(m), \\bufAdjFunc(o), \\uFunc); the italic letters are the quantities. A Latin letter that names a function is upright even when it names nothing else; a Greek one prints bold (rule C's exception) (narrowed in v15.2.0: its Latin example, the gap g, left the registry in v5.0.0). Primes are reserved for differentiation, on upright letters only; path equations date every variable, function equations keep the state bare and date the function. The 'dual-guise' framing is PROHIBITED (owner, 2026-07-17) — state the convention concretely. Strictly (owner, 2026-11-30): the shape follows what the object is in the model, never how a page happens to write it. A function of the state is upright (a Greek letter naming a function prints bold instead, rule C's exception: \\MPCFunc, \\chiFunc) and is written with its argument or (·); a number is italic. A function written without its argument is fixed by writing the argument, never by switching to a number's macro: \\VFunc_{t}(·), not \\VNrm_{t}. A number's macro (\\vNrm, \\vLvl, \\VNrm, \\VLvl) is only for a value at a point, and the page says what it is the value of. When it is unclear whether an object is a function or a number, ask the owner; never guess toward italic (added in v15.2.0)"
     ruling: {date: 2026-07-17, source: "owner: BST \\cFunc convention adopted 2026-07-17 AM; 'I'm going to strictly prohibit you from using what you call a textbook dual-guise object' + the gap-g prescription, 2026-07-17 PM"}
 
   consumption-function:
