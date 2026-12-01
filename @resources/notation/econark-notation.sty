@@ -1,4 +1,4 @@
-% econark-notation.sty — AUTO-GENERATED from notation.yml v15.2.0. DO NOT EDIT.
+% econark-notation.sty — AUTO-GENERATED from notation.yml v15.3.0. DO NOT EDIT.
 % Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 % Uses \providecommand: defers to any macro already defined (e.g. by
 % econark-shortcuts.sty). Load alone/first for the registry's base dialect.
@@ -18,9 +18,11 @@
 \providecommand{\aMin}{\underline{a}}  % borrowing-limit
 \providecommand{\BoroCnstArt}{\underline{a}_{\mathrm{Art}}}  % borrowing-limit-artificial
 \providecommand{\BoroCnstNat}{\underline{a}_{\mathrm{Nat}}}  % borrowing-limit-natural
+\providecommand{\kNrm}{k}  % capital
 \providecommand{\kapShare}{\alpha}  % capital-share
 \providecommand{\CARA}{\upsilon}  % cara
 \providecommand{\qLo}{q_{0}}  % constraint-end-exponent
+\providecommand{\cNrm}{c}  % consumption
 \providecommand{\cNrmE}{c^{\EmpLbl}}  % consumption-employed
 \providecommand{\cFunc}{\mathrm{c}}  % consumption-function
 \providecommand{\cCntn}{\mathrm{c}_{\succ}}  % consumption-function-end-of-period
@@ -33,6 +35,8 @@
 \providecommand{\cNrmU}{c^{\UnempLbl}}  % consumption-unemployed
 \providecommand{\vk}{\lambda}  % costate-capital
 \providecommand{\CRRA}{\varrho}  % crra
+\providecommand{\diePrb}{\mathsf{d}}  % death-rate
+\providecommand{\deprRte}{\delta}  % depreciation-rate
 \providecommand{\DiscFac}{\beta}  % discount-factor
 \providecommand{\DiscFacEff}{\mathring{\DiscFac}}  % discount-factor-liv
 \providecommand{\DiscFacMaxGICWhenFHWCTBSHolds}{\bar{\DiscFac}_{\text{FHW}}}  % discount-factor-max-fhw
@@ -69,6 +73,7 @@
 \providecommand{\hNrmPes}{\underline{h}}  % human-wealth-pessimist
 \providecommand{\IncUnemp}{\xi_{\mathrm{u}}}  % income-unemployed
 \providecommand{\IncUnempNoBen}{\xi_{\mathrm{x}}}  % income-unemployed-expired
+\providecommand{\rfree}{\mathsf{r}}  % interest-rate
 \providecommand{\rfreeEff}{\mathring{\mathsf{r}}}  % interest-rate-survival
 \providecommand{\InvEPermShkInv}{{\PowMean_{-1}[\permShk]}}  % inv-e-perm-shk-inv
 \providecommand{\itcRte}{\chi}  % investment-tax-credit
@@ -117,6 +122,7 @@
 \providecommand{\PopnGroFac}{\varXi}  % population-growth
 \providecommand{\PopnGroRte}{\ell\varXi}  % population-growth-rate
 \providecommand{\PowMean}{{\mathcal{M}}}  % power-mean
+\providecommand{\PDV}{\mathbb{P}}  % present-value
 \providecommand{\PDVEff}{\mathring{\mathbb{P}}}  % present-value-survival
 \providecommand{\PtyGroFac}{\mathrm{G}}  % productivity-growth
 \providecommand{\PtyLab}{Z}  % productivity-labor-augmenting
@@ -125,6 +131,7 @@
 \providecommand{\mBalLvl}{\check{m}}  % pseudo-target
 \providecommand{\Rnd}[1]{\tilde{#1}}  % random
 \providecommand{\kapRent}{\varkappa}  % rental-rate-capital
+\providecommand{\mNrm}{m}  % resources
 \providecommand{\mNrmE}{m^{\EmpLbl}}  % resources-employed
 \providecommand{\mNrmEx}{\ddot{m}}  % resources-excess
 \providecommand{\mNrmMin}{\underline{m}}  % resources-min
@@ -160,12 +167,16 @@
 \providecommand{\vacCost}{\mathrm{cst}}  % vacancy-cost
 \providecommand{\vacFillPrb}{\mathrm{fill}}  % vacancy-fill-probability
 \providecommand{\vNrmE}{v^{\EmpLbl}}  % value-employed
+\providecommand{\vFunc}{\mathrm{v}}  % value-function
+\providecommand{\VFunc}{\mathrm{V}}  % value-function-capital
 \providecommand{\VFuncCts}{\mathcal{V}}  % value-function-continuous
 \providecommand{\vCntn}{\mathrm{v}_{\succ}}  % value-function-end-of-period
 \providecommand{\VCntn}{\mathrm{V}_{\succ}}  % value-function-end-of-period-capital
 \providecommand{\vEndFunc}{{\vCntn}}  % value-function-end-of-period-retired-name
 \providecommand{\vMultUnemp}{\mathfrak{v}}  % value-multiplier-unemployed
 \providecommand{\vTrgNrm}{\hat{v}}  % value-target
+\providecommand{\wage}{\mathsf{w}}  % wage
+\providecommand{\Wage}{\mathsf{W}}  % wage-aggregate
 \providecommand{\WGroFac}{\mathrm{G}}  % wage-growth
 \providecommand{\WGroFachFix}{\mathring{\WGroFac}}  % wage-growth-h-fixed
 \providecommand{\WGroRtehFix}{\mathring{\mathrm{g}}}  % wage-growth-rate-h-fixed
