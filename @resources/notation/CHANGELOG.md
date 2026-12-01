@@ -11,8 +11,11 @@ handout and chapter, whose session proposed rows for the objects it writes that 
   (interest rate), `\deprRte` δ (depreciation rate), `\PDV` ℙ (present value), `\vFunc` and `\VFunc` (upright v and
   V, the value function), `\wage` 𝗐 and `\Wage` 𝖶 (the wage, a consumer's and aggregate), and `\cNrm` c, `\mNrm` m,
   `\kNrm` k (consumption, market resources, capital: italic numbers). `\vFunc` was added beside `\VFunc` by the
-  econ-ark-tools session. The aggregates C, K, H are not added: whether they stay italic for a population of one or
-  move to the bold level macros is the owner's choice.
+  econ-ark-tools session.
+- **No rows for italic C, K, H** (`\CNrm`, `\KNrm`, `\HNrm`, which BlanchardFiniteHorizon wrote for its aggregates):
+  the chapter takes the bold level macros `\CLvl`, `\KLvl`, `\HLvl`, as RamseyCassKoopmans writes its aggregates
+  (rule B). The owner, in the econ-ark-tools session, typed before 21:15:32 EST: "I want to abide by existing
+  standards -- BFH should look typographically just like RCK or ther other growth handouts".
 - **Retired names are recorded** (a rule in the README's schema section): when a document stops writing a name of its
   own and writes the registry's macro instead, the name goes into that row's `aliases`, with where it was written and
   when it was retired. Recorded now: `\pDies` (death-rate) and `\Alive` (survival-prob, still defined in
