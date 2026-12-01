@@ -3,6 +3,34 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.3.0 — 2026-11-30
+
+MINOR: additions only; nothing that already exists prints differently. From the course's BlanchardFiniteHorizon
+handout and chapter, whose session proposed rows for the objects it writes that had none.
+- **Eleven rows**, each printing as econark-shortcuts.sty already defined it: `\diePrb` 𝖽 (death rate), `\rfree` 𝗋
+  (interest rate), `\deprRte` δ (depreciation rate), `\PDV` ℙ (present value), `\vFunc` and `\VFunc` (upright v and
+  V, the value function), `\wage` 𝗐 and `\Wage` 𝖶 (the wage, a consumer's and aggregate), and `\cNrm` c, `\mNrm` m,
+  `\kNrm` k (consumption, market resources, capital: italic numbers). `\vFunc` was added beside `\VFunc` by the
+  econ-ark-tools session.
+- **No rows for italic C, K, H** (`\CNrm`, `\KNrm`, `\HNrm`, which BlanchardFiniteHorizon wrote for its aggregates):
+  the chapter takes the bold level macros `\CLvl`, `\KLvl`, `\HLvl`, as RamseyCassKoopmans writes its aggregates
+  (rule B). The owner, in the econ-ark-tools session, typed before 21:15:32 EST: "I want to abide by existing
+  standards -- BFH should look typographically just like RCK or ther other growth handouts".
+- **Retired names are recorded** (a rule in the README's schema section): when a document stops writing a name of its
+  own and writes the registry's macro instead, the name goes into that row's `aliases`, with where it was written and
+  when it was retired. Recorded now: `\pDies` (death-rate) and `\Alive` (survival-prob, still defined in
+  econark-shortcuts.sty, where `\LivPrb` is defined through it).
+- **survival-prob's gloss** adds the continuous-time use, ℒ_t^τ, the probability of surviving from t to τ.
+- The owner, in the cc_BlanchardFiniteHorizon session (as relayed by cc:course-choice, which checked it against that
+  transcript), 2026-11-30: 20:53:23 EST "Instead of having a crosswalk, you should see whether there are objects in
+  the handout and chapter that already have references in the registry, and when such references exist you should
+  substitute their macros for whatever BFH is using now."; 20:54:12 EST "If there isn't already a registry entry, you
+  are permitted to suggest one."; 20:55:58 EST "When you retire a handout-specific macro and substitute a registry
+  macro, do you keep a record somehow of the name of the retired macros that have been merged into the canonical one
+  (like, even in the form of a comment)?  If not, you should make a global rule in the econ-ark-tools repo to do
+  that." Adopted here: the owner, in the econ-ark-tools session, answering a menu before 21:15:01 EST: "Push and merge
+  (Recommended)".
+
 ## v15.2.0 — 2026-11-30
 
 MINOR: rule C (shape) stated strictly, as a new convention in `terminology.yml` and in the
