@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.4.0. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.5.0. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -397,9 +397,10 @@ project:
     '\PDV': '{\mathbb{P}}'
     '\Wage': '{\mathsf{W}}'
     '\wage': '{\mathsf{w}}'
-    '\TaxRte': '\tau'
-    '\tax': '\tau'
-    '\taxFree': '\cancel{\tax}'
+    '\taxRte': '\tau'
+    '\TaxRte': '{\taxRte}'
+    '\tax': '{\taxRte}'
+    '\taxFree': '\cancel{\taxRte}'
     '\Alt': '\grave'
     '\urate': '{\mho}'
     '\erate': '{\cancel{\mho}}'
@@ -452,6 +453,8 @@ project:
     '\kapRent': '\varkappa'
     '\VFuncCts': '\mathcal{V}'
     '\GovSpend': 'X'
+    '\TaxLump': '\mathsf{T}'
+    '\taxLump': '\mathsf{t}'
     '\TaxLvl': 'T'
     '\TaxLev': '{\TaxLvl}'
     '\age': '\mathrm{s}'
@@ -463,6 +466,8 @@ project:
     '\hCapAvg': '\hCap_{\mathrm{a}}'
     '\extElas': '\eta'
     '\hCapProd': '\phi'
+    '\kBroad': '\widehat{\kLvl}'
+    '\PtyBroad': '\widehat{\PtyAgg}'
     '\labShare': '\nu'
     '\rfreeEff': '\mathring{\mathsf{r}}'
     '\discRteEff': '\mathring{\discRte}'

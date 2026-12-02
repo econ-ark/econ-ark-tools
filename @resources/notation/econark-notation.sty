@@ -1,8 +1,10 @@
-% econark-notation.sty — AUTO-GENERATED from notation.yml v15.4.0. DO NOT EDIT.
+% econark-notation.sty — AUTO-GENERATED from notation.yml v15.5.0. DO NOT EDIT.
 % Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 % Uses \providecommand: defers to any macro already defined (e.g. by
 % econark-shortcuts.sty). Load alone/first for the registry's base dialect.
 % Regenerate: python @resources/notation/gen/gen_latex.py
+
+\RequirePackage{cancel}
 
 \providecommand{\ADElas}{\varOmega}  % ad-elasticity
 \providecommand{\age}{\mathrm{s}}  % age
@@ -18,8 +20,10 @@
 \providecommand{\aMin}{\underline{a}}  % borrowing-limit
 \providecommand{\BoroCnstArt}{\underline{a}_{\mathrm{Art}}}  % borrowing-limit-artificial
 \providecommand{\BoroCnstNat}{\underline{a}_{\mathrm{Nat}}}  % borrowing-limit-natural
+\providecommand{\kBroad}{\widehat{\kLvl}}  % broad-capital
 \providecommand{\kNrm}{k}  % capital
 \providecommand{\KNrm}{K}  % capital-aggregate
+\providecommand{\kLvl}{\boldsymbol{k}}  % capital-level
 \providecommand{\kapShare}{\alpha}  % capital-share
 \providecommand{\CARA}{\upsilon}  % cara
 \providecommand{\qLo}{q_{0}}  % constraint-end-exponent
@@ -96,8 +100,10 @@
 \providecommand{\logmNrmEx}{\boldsymbol{\mu}}  % log-excess-resources
 \providecommand{\GPRte}{\thorn_{\PermGroRte}}  % log-growth-patience-rate
 \providecommand{\GPRtehFix}{\thorn_{\WGroRtehFix}}  % log-growth-patience-rate-h-fixed
-\providecommand{\TaxLvl}{T}  % lump-sum-tax
+\providecommand{\TaxLump}{\mathsf{T}}  % lump-sum-tax
+\providecommand{\taxLump}{\mathsf{t}}  % lump-sum-tax-per-capita
 \providecommand{\TaxLev}{{\TaxLvl}}  % lump-sum-tax-retired-name
+\providecommand{\TaxLvl}{T}  % lump-sum-tax-retired-name-lvl
 \providecommand{\matchEff}{\mathrm{eff}}  % matching-efficiency
 \providecommand{\matchElas}{\varpi}  % matching-elasticity
 \providecommand{\MPC}{\kappa}  % mpc
@@ -130,6 +136,7 @@
 \providecommand{\PowMean}{{\mathcal{M}}}  % power-mean
 \providecommand{\PDV}{\mathbb{P}}  % present-value
 \providecommand{\PDVEff}{\mathring{\mathbb{P}}}  % present-value-survival
+\providecommand{\PtyBroad}{\widehat{\PtyAgg}}  % productivity-broad
 \providecommand{\PtyGroFac}{\mathrm{G}}  % productivity-growth
 \providecommand{\PtyLab}{Z}  % productivity-labor-augmenting
 \providecommand{\PtyAgg}{\mathsf{A}}  % productivity-output
@@ -157,6 +164,8 @@
 \providecommand{\sdf}{\text{ð}}  % stochastic-discount-rate
 \providecommand{\LivPrb}{\mathcal{L}}  % survival-prob
 \providecommand{\mTrgNrm}{\hat{m}}  % target
+\providecommand{\taxFree}{\cancel{\taxRte}}  % tax-free-share
+\providecommand{\taxRte}{\tau}  % tax-rate
 \providecommand{\thorn}{\text{þ}}  % thorn-glyph
 \providecommand{\discRte}{\vartheta}  % time-preference-rate
 \providecommand{\discRteEff}{\mathring{\discRte}}  % time-preference-rate-survival
