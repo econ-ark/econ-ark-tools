@@ -3,6 +3,38 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.5.0 — 2026-12-02
+
+MINOR: new macros and rows for taxes and for Lucas (1988)'s broad capital; no existing macro prints differently.
+- **The tax rate is `\taxRte` = τ** (new row tax-rate), lower case because τ is. The shortcuts' `\TaxRte` and `\tax`
+  become retired aliases of it; all print as before.
+- **`\taxFree` = `\cancel{\taxRte}`** (new row tax-free-share), the after-tax share 1 − τ, lower case like `\taxRte`;
+  it prints as before. The registry has no `\TaxFree`; the course's and texmf-local's move to `\taxFree` in their own
+  sessions.
+- **`econark-notation.sty` now loads `cancel`** (`\RequirePackage{cancel}`), since `\taxFree` is the first row whose
+  expansion needs a package beyond amsmath and amssymb; `gen/gen_latex.py` adds a package only when a row uses its
+  command.
+- **The lump-sum tax is a sans-serif pair:** `\TaxLump` = 𝖳, the total (row lump-sum-tax, revised), and `\taxLump` =
+  𝗍, per capita (new row lump-sum-tax-per-capita), like 𝖱/𝗋 and 𝖶/𝗐. Not bold (the government's quantities stay
+  capitals). Sans-serif keeps them apart from the period's t and T, so the row's scope note about `\prdT` goes.
+- **`\TaxLvl` and `\TaxLev` are retired names that still print plain T** (rows lump-sum-tax-retired-name-lvl and
+  lump-sum-tax-retired-name). They are not redirected to `\TaxLump`, since each use needs the choice of case; the book
+  and the questions move them one by one. Removing them is a MAJOR.
+- The owner, in the cc:course-choice session (as relayed by it), 2026-12-02 12:19:03 EST: "Let's just change \TaxLvl to \Tax so we don't break convention" (`\Tax` was
+  taken: τ in the course-local block); 12:25:49 EST: "since \tau is a lower case variable, I think its macro should be \taxRte not \TaxRte.  And I like your suggestion of creating \TaxLump, but think it should be paired with a lower-case \taxLump for the normalized version, which raises the awkward question of what letter to use that has upper and lower-case manifiestations and is visually distinct from the regular roman t (which is reserved for time).  Propose a variant, probably not typewriter, to use for taxes that is visually distinct from the mathroman t we use for time now."; 12:28:09 EST: "Sans-serif", over Fraktur; 12:29:08 EST:
+  "\TaxFree should also become \taxFree".
+- **Lucas (1988)'s broad capital:** `\kBroad` = `\widehat{\kLvl}` (𝒌̂, new row broad-capital), physical and human
+  capital per worker together, k^α 𝗁^{1−α}, and `\PtyBroad` = `\widehat{\PtyAgg}` (𝖠̂, new row productivity-broad),
+  𝖠 l^{1−α}, so that y = 𝖠̂𝒌̂, Rebelo's 𝖠𝒌 form. Both are built on their base macros, so a change to `\kLvl` or
+  `\PtyAgg` carries through. The wide hat is new to the registry and means only this; the plain hat keeps the
+  target and, scoped, the estimate.
+- **`\kLvl` = 𝒌 gets a row** (new row capital-level), printing as econark-shortcuts.sty already defines it, since
+  `\kBroad` is built on it and every macro a row's expansion uses is itself a row.
+- The owner, in the cc_LucasGrowth session (as relayed by it), 2026-12-02 14:47:09 EST: "Sorry, it shouldn't be $\hat{\kappa}$ it should be $\hat{\kLvl}$"; 15:12:12 EST: "let's use bold italic k, rather than the various other candidates we have considered -- you should use whatever macros the RebeloAK handout uses"; 15:23:27 EST:
+  "\kLvl is now used for two different things in the LucasGrowth handout; that's forbidden.  Maybe we need to use $\hat{\kLvl}$?"; 15:37:42 EST: "What about a wide hat?  Does KaTeX handle that, and MyST?  Because "wide" and "broad" are nearly synonyms ..."; 15:41:43 EST: "OK, I accept your recommendations for adding two registry rows defining \kBroad and \PtyBroad, but want to use the widehat accent for both of them.  Will these be defined recursively, e.g., \newcommand{\PtyBroad}{\widehat{\PtyAgg}}?  Are there good reasons NOT to do that?  (If we do it, then I can globally change the letter A to the letter Z for aggregate productivity with complete consistency across the book just by changing \PtyAgg in one place."
+- Adopted in the econ-ark-tools session: the owner, in the econ-ark-tools session, typed before 16:32:57 EST, answering whether to commit, push and
+  merge v15.5.0 (the tax rows and Lucas's broad capital): "yes".
+
 ## v15.4.0 — 2026-12-02
 
 MINOR: additions and two renames that keep the old names; nothing prints differently.

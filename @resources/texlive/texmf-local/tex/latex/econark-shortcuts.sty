@@ -2,7 +2,7 @@
 % @resources/notation/notation.yml, the single source of notation for the papers).
 % Explicit definitions only (no factory/\@for loops); Lvl/Nrm/Func for a-z and A-Z are inline.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{econark-shortcuts}[2026/12/02 v15.4.0 Econ-ARK shared notation]
+\ProvidesPackage{econark-shortcuts}[2026/12/02 v15.5.0 Econ-ARK shared notation]
 % What the macros below need (2026-10-22). eucal is loaded only if no package has defined
 % \mathscr already, so a class that loads it with its own options is not disturbed.
 \RequirePackage{amsmath,amssymb,cancel,graphicx}
@@ -558,9 +558,10 @@
 \ARKcommand{\wage}{{\mathsf{w}}}
 
 % \TaxAmt (was T) retired (owner ruling 2026-10-22): T is only the terminal date (\prdT); used by no paper.
-\ARKcommand{\TaxRte}{\tau}
-\ARKcommand{\tax}{\tau}
-\ARKcommand{\taxFree}{\cancel{\tax}}
+\ARKcommand{\taxRte}{\tau}          % the tax rate (v15.5.0: lower case, as tau is; owner 2026-12-02)
+\ARKcommand{\TaxRte}{{\taxRte}}     % retired name (v15.5.0), an alias of \taxRte
+\ARKcommand{\tax}{{\taxRte}}        % retired name (v15.5.0), an alias of \taxRte
+\ARKcommand{\taxFree}{\cancel{\taxRte}}
 
 \ARKcommand{\Alt}{\grave}
 
@@ -675,7 +676,9 @@
 \ARKcommand{\VFuncCts}{\mathcal{V}} % value function in continuous time, beside the discrete-time \VFunc
 % Government (owner, 2026-11-17 22:55): per-household quantities, plain (rule B).
 \ARKcommand{\GovSpend}{X}          % government spending
-\ARKcommand{\TaxLvl}{T}            % lump-sum tax (v15.4.0; was \TaxLev); scoped: where a document writes the terminal period T, the tax moves
+\ARKcommand{\TaxLump}{\mathsf{T}}    % lump-sum tax, the total (v15.5.0: sans-serif, owner 2026-12-02)
+\ARKcommand{\taxLump}{\mathsf{t}}    % lump-sum tax per capita (v15.5.0)
+\ARKcommand{\TaxLvl}{T}            % retired name (v15.4.0 to v15.5.0): prints the old plain T; move each use to \TaxLump or \taxLump
 \ARKcommand{\TaxLev}{{\TaxLvl}}     % retired name (v15.4.0: no Lev names, owner 2026-12-01), an alias of \TaxLvl
 % Age (owner, 2026-11-21, as relayed): upright s, an exception to rule C at his request; was italic z in the
 % handout shortcuts (texmf-local), whose \providecommand defers to this.
@@ -689,6 +692,8 @@
 \ARKcommand{\hCapAvg}{\hCap_{\mathrm{a}}} % its economy-wide average, which firms take as given
 \ARKcommand{\extElas}{\eta}         % elasticity of a firm's output w.r.t. an aggregate stock it takes as given
 \ARKcommand{\hCapProd}{\phi}        % productivity of study time; scoped: phi is \eprem elsewhere
+\ARKcommand{\kBroad}{\widehat{\kLvl}}    % broad capital (Lucas 1988), k^alpha h^(1-alpha): Rebelo's capital under a wide hat (v15.5.0)
+\ARKcommand{\PtyBroad}{\widehat{\PtyAgg}} % the productivity that multiplies broad capital, A l^(1-alpha) (v15.5.0)
 \ARKcommand{\labShare}{\nu}         % labor's Cobb-Douglas exponent (its share only if alpha + nu = 1)
 % Survival-inclusive rates (the ring rule), for Blanchard's perpetual youth; d is \diePrb.
 \ARKcommand{\rfreeEff}{\mathring{\mathsf{r}}}  % r + d, the rate partner of \RfreeEff (\rfree written out: it has no row)

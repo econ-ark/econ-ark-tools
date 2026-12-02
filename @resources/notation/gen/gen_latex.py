@@ -17,6 +17,11 @@ import _common as C  # noqa: E402
 
 ARTIFACT = "econark-notation.sty"
 
+# Commands an expansion may use that need a package of their own (amsmath and
+# amssymb are assumed loaded). The file requires a package only when a row uses
+# its command, so a registry without one generates byte-identical output.
+PACKAGES = {"\\cancel": "cancel"}  # \taxFree = \cancel{\taxRte} (v15.5.0)
+
 
 def render(doc):
     v = C.version(doc)
@@ -28,6 +33,10 @@ def render(doc):
         "% Regenerate: python @resources/notation/gen/gen_latex.py",
         "",
     ]
+    expansions = [e["latex"]["expansion"] for _, e in C.macro_symbols(doc)]
+    needed = sorted({pkg for cmd, pkg in PACKAGES.items() if any(cmd in x for x in expansions)})
+    if needed:
+        lines += [f"\\RequirePackage{{{pkg}}}" for pkg in needed] + [""]
     for key, entry in C.macro_symbols(doc):
         macro = entry["latex"]["macro"]
         expansion = entry["latex"]["expansion"]

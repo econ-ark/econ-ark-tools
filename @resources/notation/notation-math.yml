@@ -1,4 +1,4 @@
-# notation-math.yml — AUTO-GENERATED from notation.yml v15.4.0. DO NOT EDIT.
+# notation-math.yml — AUTO-GENERATED from notation.yml v15.5.0. DO NOT EDIT.
 # Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 # Consume via `extends: [<path>/notation-math.yml]` in your myst.yml.
 # Regenerate: python @resources/notation/gen/gen_myst.py
@@ -19,8 +19,10 @@ project:
     '\aMin': '\underline{a}'
     '\BoroCnstArt': '\underline{a}_{\mathrm{Art}}'
     '\BoroCnstNat': '\underline{a}_{\mathrm{Nat}}'
+    '\kBroad': '\widehat{\kLvl}'
     '\kNrm': 'k'
     '\KNrm': 'K'
+    '\kLvl': '\boldsymbol{k}'
     '\kapShare': '\alpha'
     '\CARA': '\upsilon'
     '\qLo': 'q_{0}'
@@ -97,8 +99,10 @@ project:
     '\logmNrmEx': '\boldsymbol{\mu}'
     '\GPRte': '\thorn_{\PermGroRte}'
     '\GPRtehFix': '\thorn_{\WGroRtehFix}'
-    '\TaxLvl': 'T'
+    '\TaxLump': '\mathsf{T}'
+    '\taxLump': '\mathsf{t}'
     '\TaxLev': '{\TaxLvl}'
+    '\TaxLvl': 'T'
     '\matchEff': '\mathrm{eff}'
     '\matchElas': '\varpi'
     '\MPC': '\kappa'
@@ -131,6 +135,7 @@ project:
     '\PowMean': '{\mathcal{M}}'
     '\PDV': '\mathbb{P}'
     '\PDVEff': '\mathring{\mathbb{P}}'
+    '\PtyBroad': '\widehat{\PtyAgg}'
     '\PtyGroFac': '\mathrm{G}'
     '\PtyLab': 'Z'
     '\PtyAgg': '\mathsf{A}'
@@ -158,6 +163,8 @@ project:
     '\sdf': '\text{ð}'
     '\LivPrb': '\mathcal{L}'
     '\mTrgNrm': '\hat{m}'
+    '\taxFree': '\cancel{\taxRte}'
+    '\taxRte': '\tau'
     '\thorn': '\text{þ}'
     '\discRte': '\vartheta'
     '\discRteEff': '\mathring{\discRte}'
