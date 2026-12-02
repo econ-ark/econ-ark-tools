@@ -20,8 +20,12 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.3.0       # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-11-30   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.4.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-12-02   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.4.0: plain aggregates \CNrm, \KNrm, \HNrm, \YNrm, \LNrm; no Lev names:
+                        #        \TaxLev -> \TaxLvl, \riskyELev -> \riskyELvl (old names kept as aliases);
+                        #        v15.3.0's C, K, H CHANGELOG line corrected; rule A narrowed in the course's
+                        #        Growth and DSGE parts (owner, 2026-11-28, 2026-11-30, 2026-12-01)
                         # 15.3.0: BlanchardFiniteHorizon's objects: \diePrb, \rfree, \deprRte, \PDV, \vFunc,
                         #        \VFunc, \wage, \Wage, \cNrm, \mNrm, \kNrm; retired names go in aliases
                         #        (README); \pDies and \Alive recorded (owner, 2026-11-30)
@@ -1073,12 +1077,55 @@ symbols:
     conflicts_checked: "New in v14.1.0. X is otherwise only the generic \\XNrm, which has no meaning and prints the same. The book writes \\GovSpend in RCKWithGov (16 uses at its main, 4083e013); the course-local block counts 7 in the book and 3 in the questions. The block's \\effUnits = X (effective units, 15 uses in the questions) is a second meaning, to be scoped or moved when the course proposes it (letter-locality). BlanchardFiniteHorizon writes government spending as a raw G, which the registry gives to growth factors (\\PtyGroFac, upright G; \\PermGroFac, 𝖦); by rule D it becomes \\GovSpend."
     ruling: {date: 2026-11-17, source: "owner, econ-ark-tools session, 2026-11-17 22:55:52 EST: 'yes, I approve of these additions to the registry (and want you to ask the cc_course-choice repo to make sure they are propagated to the course's material)', answering the proposal of rows for four more of the course's local definitions (\\VFuncCts, \\GovSpend, \\TaxLev, \\Debt), relayed by cc:course-choice", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
 
+  consumption-aggregate:
+    gloss: "aggregate consumption, plain (italic): the level divided by its normalizer, or the quantity on a page where nothing normalizes it; before normalization it is bold 𝑪 (\\CLvl), rule B. A capital only where the individual's c shares the page (the course's growth-dsge-one-notation): BlanchardFiniteHorizon's C(t), consumption summed over cohorts beside the individual's c(s,t), with population one and nothing growing"
+    latex: {macro: '\CNrm', expansion: 'C'}
+    unicode: 'C'
+    conflicts_checked: "New in v15.4.0. Italic C is in no other row; econark-shortcuts.sty defines \\CNrm the same (checked 2026-12-02 at 48445e39). Uses at the book's main (9828d36): BlanchardFiniteHorizon 72."
+    ruling: {date: 2026-11-30, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-11-30 21:23:35 EST: 'I'm confused by why you're confused.  Does the Blanchard model involve normalization?  The convention is that normalized variables are italic and the pre-normalization version is boldface.'; 21:24:15 EST: 'I want BFH's notation to be interchangeable with that of RCK -- I thought I said that before?' (the course's ruling bfh-normalized-plain-k), under the course's growth-dsge-one-notation (2026-11-28 14:37:21 EST), clause 2: a capital only for an aggregate on a page that also has the individual's version. Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  capital-aggregate:
+    gloss: "aggregate capital, plain (italic): the level divided by its normalizer, or the quantity on a page where nothing normalizes it; before normalization it is bold 𝑲 (\\KLvl), rule B. A capital only where the individual's k shares the page (the course's growth-dsge-one-notation): Romer86's aggregate K beside the firm's k_j (N = 1), RCKWithGov's rebate on aggregate K beside the household's k"
+    latex: {macro: '\KNrm', expansion: 'K'}
+    unicode: 'K'
+    conflicts_checked: "New in v15.4.0. Italic K is in no other row; econark-shortcuts.sty defines \\KNrm the same, and also \\Kap = K, which has no row (checked 2026-12-02 at 48445e39). BlanchardFiniteHorizon's capital is \\kNrm, as in RamseyCassKoopmans (book #181)."
+    ruling: {date: 2026-11-30, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-11-30 21:23:35 EST: 'I'm confused by why you're confused.  Does the Blanchard model involve normalization?  The convention is that normalized variables are italic and the pre-normalization version is boldface.'; 21:24:15 EST: 'I want BFH's notation to be interchangeable with that of RCK -- I thought I said that before?' (the course's ruling bfh-normalized-plain-k), under the course's growth-dsge-one-notation (2026-11-28 14:37:21 EST), clause 2: a capital only for an aggregate on a page that also has the individual's version. Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  human-wealth-aggregate:
+    gloss: "aggregate human wealth, plain (italic): the level divided by its normalizer, or the quantity on a page where nothing normalizes it; before normalization it is bold 𝑯 (\\HLvl), rule B: BlanchardFiniteHorizon's H(t), human wealth summed over cohorts beside the individual's h(s,t) (\\hNrm)"
+    latex: {macro: '\HNrm', expansion: 'H'}
+    unicode: 'H'
+    conflicts_checked: "New in v15.4.0. Italic H is in no other row; econark-shortcuts.sty defines \\HNrm the same; the Hamiltonian is calligraphic ℋ (\\Ham) and the function upright H (\\HFunc) (checked 2026-12-02 at 48445e39). Uses at the book's main (9828d36): BlanchardFiniteHorizon 24."
+    ruling: {date: 2026-11-30, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-11-30 21:23:35 EST: 'I'm confused by why you're confused.  Does the Blanchard model involve normalization?  The convention is that normalized variables are italic and the pre-normalization version is boldface.'; 21:24:15 EST: 'I want BFH's notation to be interchangeable with that of RCK -- I thought I said that before?' (the course's ruling bfh-normalized-plain-k), under the course's growth-dsge-one-notation (2026-11-28 14:37:21 EST), clause 2: a capital only for an aggregate on a page that also has the individual's version. Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  output:
+    gloss: "output, plain (italic): the level divided by its normalizer, or the quantity on a page where nothing normalizes it; before normalization it is bold 𝒀 (\\YLvl), rule B. A raw Y that means output is written \\YNrm (owner, 2026-11-30), or a more specific registry macro where the object calls for one"
+    latex: {macro: '\YNrm', expansion: 'Y'}
+    unicode: 'Y'
+    conflicts_checked: "New in v15.4.0. Italic Y is in no other row; econark-shortcuts.sty defines \\YNrm the same, with its log \\lYNrm (checked 2026-12-02 at 48445e39). The productivity-output, capital-share and labor-share glosses write the bold level 𝒀."
+    ruling: {date: 2026-11-30, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-11-30 22:50:07 EST: 'Wherever you find output as raw Y, you should at a minimum replace it with \\YNrm; similarly for raw L, as \\LNrm' (the course's ruling raw-y-l-to-macros). Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  labor-aggregate:
+    gloss: "aggregate labor, plain (italic): the level divided by its normalizer, or the quantity on a page where nothing normalizes it; before normalization it is bold 𝑳 (\\LLvl, also \\Labor), rule B; an individual's labor is l (\\labor). A raw L that means labor is written \\LNrm (owner, 2026-11-30)"
+    latex: {macro: '\LNrm', expansion: 'L'}
+    unicode: 'L'
+    conflicts_checked: "New in v15.4.0. Italic L is in no other row (survival is calligraphic ℒ, \\LivPrb); econark-shortcuts.sty defines \\LNrm the same, with its log \\lLNrm (checked 2026-12-02 at 48445e39). The course writes its population L as the course-local \\Pop."
+    ruling: {date: 2026-11-30, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-11-30 22:50:07 EST: 'Wherever you find output as raw Y, you should at a minimum replace it with \\YNrm; similarly for raw L, as \\LNrm' (the course's ruling raw-y-l-to-macros). Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  lump-sum-tax-retired-name:
+    gloss: "retired name of \\TaxLvl (T), the lump-sum tax; write \\TaxLvl"
+    latex: {macro: '\TaxLev', expansion: '{\TaxLvl}'}
+    unicode: 'T'
+    conflicts_checked: "The row's name from v14.1.0 to v15.3.0. Kept so documents that write it still compile (the book 36 uses, the questions 43, as cc:course-choice counted 2026-12-01). Goes when no maintained document writes it; removing it is a MAJOR."
+    ruling: {date: 2026-12-01, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-12-01 22:51:17 EST: 'course-local registry should not use Lev but Lvl.  You understand me?'; 22:56:44 EST: 'yes, and the registry's seven Lev names too' (the course's ruling course-local-lvl-not-lev). Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
   lump-sum-tax:
     gloss: "a lump-sum tax per household: k̇ = r k + w − c − T in the course's RCKWithGov. Plain, a per-household quantity (rule B)"
-    latex: {macro: '\TaxLev', expansion: 'T'}
+    latex: {macro: '\TaxLvl', expansion: 'T'}
     unicode: 'T'
+    aliases: ["\\TaxLev, the name until v15.4.0: a retired alias that prints T (its own row), so older documents compile"]
     scope: "documents that write no terminal period T (\\prdT): in the course, RCKWithGov, GenAcctsAndGov and BlanchardFiniteHorizon. Until v14.4.0 this said BlanchardFiniteHorizon wrote both the last period T and \\TaxLev; neither the book at fc6352e nor its rewrite writes a terminal T or \\prdT (cc:course-choice, 2026-11-19), and the chapter writes \\TaxLev 15 times"
-    conflicts_checked: "New in v14.1.0. T is otherwise the terminal period \\prdT, which has no scope and so keeps the letter where both meet (letter-locality), and the generic \\TNrm. Uses at the book's main (4083e013): RCKWithGov 8, BlanchardFiniteHorizon 3; the course-local block counts 10 in the book and 3 in the questions. The name keeps the course's, although 'Lev' is not the registry's bold 'Lvl': the tax is plain."
+    conflicts_checked: "New in v14.1.0. T is otherwise the terminal period \\prdT, which has no scope and so keeps the letter where both meet (letter-locality), and the generic \\TNrm. Uses at the book's main (4083e013): RCKWithGov 8, BlanchardFiniteHorizon 3; the course-local block counts 10 in the book and 3 in the questions. Until v15.4.0 the name kept the course's \\TaxLev, although 'Lev' is not the registry's 'Lvl'; renamed \\TaxLvl (no Lev names, owner, 2026-12-01). The tax stays plain T, a per-household quantity, like the plain Lvl \\mBalLvl."
     ruling: {date: 2026-11-17, source: "owner, econ-ark-tools session, 2026-11-17 22:55:52 EST: 'yes, I approve of these additions to the registry (and want you to ask the cc_course-choice repo to make sure they are propagated to the course's material)', answering the proposal of rows for four more of the course's local definitions (\\VFuncCts, \\GovSpend, \\TaxLev, \\Debt), relayed by cc:course-choice", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
 
   government-debt:
