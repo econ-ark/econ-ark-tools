@@ -178,7 +178,11 @@ when it was retired: `"\\pDies: the 2017 Blanchard handout's name (the econtexSh
 in BlanchardFiniteHorizon; defined in no shared file"`. If the object has no row yet, the row is proposed first and
 the name goes in it. The document's commit names each substitution. A retired name stays defined only where its row
 says so: a retired alias that still compiles has its own row (`\hNrmEnd`), and a base name that a shared macro is
-defined through stays defined (`\Alive`, through which `\LivPrb` is defined).
+defined through stays defined (`\Alive`, through which `\LivPrb` is defined). A retired alias of a one-symbol macro
+is written without braces (`\TaxLev` → `\TaxLvl`, not `{\TaxLvl}`), so it prints exactly as the old name did where a
+subscript attaches: TeX treats a braced single symbol as the symbol, but KaTeX gives the group no italic-correction
+tuck (0.139 em for T, 0.113 em for τ). An alias of a macro that is more than one symbol keeps its braces
+(`\hNrmEnd` → `{\hNrmCntn}`, h with the subscript ≻), as it always had them.
 
 `args` is the number of arguments a macro takes (`\Steady{k}` = k̄ has one); the generators emit
 `\providecommand{\Steady}[1]{…}` and the agreement test typesets it with `x`. Omit it for a macro
