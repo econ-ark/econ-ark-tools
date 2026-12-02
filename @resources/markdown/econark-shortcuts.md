@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.3.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.4.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -374,7 +374,8 @@
 \newcommand{\Risky}{\mathbf{R}}
 \newcommand{\risky}{\mathbf{r}}
 \newcommand{\riskyELog}{\risky}
-\newcommand{\riskyELev}{\boldsymbol{r}}
+\newcommand{\riskyELvl}{\boldsymbol{r}}
+\newcommand{\riskyELev}{{\riskyELvl}}
 \newcommand{\riskyshare}{{\varsigma}}
 \newcommand{\splurge}{\gimel}
 \newcommand{\riskyvar}{\std^{2}_{\risky}}
@@ -448,7 +449,8 @@
 \newcommand{\kapRent}{\varkappa}
 \newcommand{\VFuncCts}{\mathcal{V}}
 \newcommand{\GovSpend}{X}
-\newcommand{\TaxLev}{T}
+\newcommand{\TaxLvl}{T}
+\newcommand{\TaxLev}{{\TaxLvl}}
 \newcommand{\age}{\mathrm{s}}
 \newcommand{\Debt}{D}
 \newcommand{\Knwl}{\mathcal{K}}

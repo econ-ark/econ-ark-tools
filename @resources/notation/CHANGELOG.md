@@ -3,6 +3,39 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.4.0 — 2026-12-02
+
+MINOR: additions and two renames that keep the old names; nothing prints differently.
+- **Plain aggregates** `\CNrm` C, `\KNrm` K, `\HNrm` H, `\YNrm` Y and `\LNrm` L get rows, each printing as
+  econark-shortcuts.sty already defines it: italic, the level divided by its normalizer or a quantity nothing
+  normalizes; before normalization the bold level (`\CLvl` 𝑪 …), rule B. A capital stands only where the individual's
+  version shares the page (the course's growth-dsge-one-notation).
+- **BlanchardFiniteHorizon** (corrects v15.3.0's line on it): nothing is bold, since its population is one and nothing
+  grows; its capital is `\kNrm`, as in RamseyCassKoopmans; its aggregates C and H stay plain, beside the individual's
+  c(s,t) and h(s,t). The owner, in the cc:course-choice session (as relayed by it), 2026-11-30 21:23:35 EST: "I'm
+  confused by why you're confused.  Does the Blanchard model involve normalization?  The convention is that
+  normalized variables are italic and the pre-normalization version is boldface."; 21:24:15 EST: "I want BFH's
+  notation to be interchangeable with that of RCK -- I thought I said that before?"
+- **Output and labor:** a raw Y that means output is `\YNrm`, a raw L that means labor `\LNrm`. The owner, in the
+  cc:course-choice session (as relayed by it), 2026-11-30 22:50:07 EST: "Wherever you find output as raw Y, you
+  should at a minimum replace it with \YNrm; similarly for raw L, as \LNrm".
+- **No Lev names:** `\TaxLev` → `\TaxLvl` (row lump-sum-tax; still prints T, plain, like `\mBalLvl`), and the
+  shortcuts' `\riskyELev` → `\riskyELvl` (still bold r; no row). The old names stay as retired aliases, `\TaxLev` with
+  its own row, so documents that write them compile; removing them is a MAJOR. The owner, in the cc:course-choice
+  session (as relayed by it), 2026-12-01 22:51:17 EST: "course-local registry should not use Lev but Lvl.  You
+  understand me?"; 22:56:44 EST: "yes, and the registry's seven Lev names too". Of the seven, the registry defined
+  only these two; `\MLev`, `\SLev`, `\ptyLev`, `\PtyLev` and `\lPtyLev` appear only in notes, which stay as history.
+- **Rule A narrowed in the course's Growth and DSGE parts** (a new convention in `terminology.yml`): quantities are
+  lower case, bold for a level and plain once normalized, and a capital stands only for an aggregate on a page that
+  also has the individual's version; the government's X, T, D stay capitals. Scope: the Growth and DSGE parts and
+  Aiyagari, with their handouts and questions; OLGModel, SocSecAndKAccum and GenAcctsAndGov are left out until
+  reassessed; elsewhere rule A stands. The owner, in the cc:course-choice session (as relayed by it), 2026-11-28
+  14:37:21 EST: "yes to all four, and extend to relevant questions and other handouts"; 14:45:16 EST: "Leave out
+  OLGModel, SocSecAndKAccum, and GenAcctsAndGov for now, but make a todo to reassess them once the Growth and DSGE
+  fixes are in."; 15:05:51 EST: "yes fix all eight, and keep X, T, D".
+- Adopted in the econ-ark-tools session: the owner, in the econ-ark-tools session, typed before 11:18:02 EST, answering whether to commit, push and
+  merge v15.4.0 and whether rule A should carry the growth narrowing: "yes to both". The scope of rule A's narrowing is his ruling's own.
+
 ## v15.3.0 — 2026-11-30
 
 MINOR: additions only; nothing that already exists prints differently. From the course's BlanchardFiniteHorizon
@@ -12,10 +45,12 @@ handout and chapter, whose session proposed rows for the objects it writes that 
   V, the value function), `\wage` 𝗐 and `\Wage` 𝖶 (the wage, a consumer's and aggregate), and `\cNrm` c, `\mNrm` m,
   `\kNrm` k (consumption, market resources, capital: italic numbers). `\vFunc` was added beside `\VFunc` by the
   econ-ark-tools session.
-- **No rows for italic C, K, H** (`\CNrm`, `\KNrm`, `\HNrm`, which BlanchardFiniteHorizon wrote for its aggregates):
-  the chapter takes the bold level macros `\CLvl`, `\KLvl`, `\HLvl`, as RamseyCassKoopmans writes its aggregates
-  (rule B). The owner, in the econ-ark-tools session, typed before 21:15:32 EST: "I want to abide by existing
-  standards -- BFH should look typographically just like RCK or ther other growth handouts".
+- **No rows for italic C, K, H** in this release. The owner, in the econ-ark-tools session, typed before 21:15:32 EST: "I
+  want to abide by existing standards -- BFH should look typographically just like RCK or ther other growth
+  handouts". (Corrected in v15.4.0: this line went on to say the chapter takes the bold `\CLvl`, `\KLvl`, `\HLvl`
+  "as RamseyCassKoopmans writes its aggregates". That rested on an out-of-date copy of the book; RamseyCassKoopmans
+  writes bold lower-case levels and plain normalized values, and the owner's ruling is in v15.4.0: nothing in
+  BlanchardFiniteHorizon is bold.)
 - **Retired names are recorded** (a rule in the README's schema section): when a document stops writing a name of its
   own and writes the registry's macro instead, the name goes into that row's `aliases`, with where it was written and
   when it was retired. Recorded now: `\pDies` (death-rate) and `\Alive` (survival-prob, still defined in
