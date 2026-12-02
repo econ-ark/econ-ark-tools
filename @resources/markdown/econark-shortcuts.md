@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.5.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.5.1) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -375,7 +375,7 @@
 \newcommand{\risky}{\mathbf{r}}
 \newcommand{\riskyELog}{\risky}
 \newcommand{\riskyELvl}{\boldsymbol{r}}
-\newcommand{\riskyELev}{{\riskyELvl}}
+\newcommand{\riskyELev}{\riskyELvl}
 \newcommand{\riskyshare}{{\varsigma}}
 \newcommand{\splurge}{\gimel}
 \newcommand{\riskyvar}{\std^{2}_{\risky}}
@@ -395,8 +395,8 @@
 \newcommand{\Wage}{{\mathsf{W}}}
 \newcommand{\wage}{{\mathsf{w}}}
 \newcommand{\taxRte}{\tau}
-\newcommand{\TaxRte}{{\taxRte}}
-\newcommand{\tax}{{\taxRte}}
+\newcommand{\TaxRte}{\taxRte}
+\newcommand{\tax}{\taxRte}
 \newcommand{\taxFree}{\cancel{\taxRte}}
 \newcommand{\Alt}{\grave}
 \newcommand{\urate}{{\mho}}
@@ -453,7 +453,7 @@
 \newcommand{\TaxLump}{\mathsf{T}}
 \newcommand{\taxLump}{\mathsf{t}}
 \newcommand{\TaxLvl}{T}
-\newcommand{\TaxLev}{{\TaxLvl}}
+\newcommand{\TaxLev}{\TaxLvl}
 \newcommand{\age}{\mathrm{s}}
 \newcommand{\Debt}{D}
 \newcommand{\Knwl}{\mathcal{K}}

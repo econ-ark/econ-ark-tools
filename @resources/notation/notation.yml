@@ -20,8 +20,10 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.5.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  version: 15.5.1       # SemVer: MAJOR = change to an existing rendering/meaning;
   updated: 2026-12-02   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.5.1: retired aliases of one-symbol macros (\TaxLev, \TaxRte, \tax, \riskyELev)
+                        #        lose their braces, so KaTeX tucks a subscript as it did before
                         # 15.5.0: taxes: \taxRte = τ (\TaxRte, \tax retired aliases); the lump-sum tax a
                         #        sans-serif pair, \TaxLump = 𝖳, \taxLump = 𝗍; \TaxLvl, \TaxLev retired, still
                         #        print T; \taxFree = \cancel{\taxRte} gets a row; Lucas's broad capital \kBroad =
@@ -1126,7 +1128,7 @@ symbols:
 
   lump-sum-tax-retired-name:
     gloss: "retired name (until v15.4.0) for the lump-sum tax, printing the old plain T through \\TaxLvl; move each use to \\TaxLump (𝖳) or \\taxLump (𝗍), choosing the case"
-    latex: {macro: '\TaxLev', expansion: '{\TaxLvl}'}
+    latex: {macro: '\TaxLev', expansion: '\TaxLvl'}
     unicode: 'T'
     conflicts_checked: "The row's name from v14.1.0 to v15.3.0. Kept so documents that write it still compile (the book 36 uses, the questions 43, as cc:course-choice counted 2026-12-01). Goes when no maintained document writes it; removing it is a MAJOR."
     ruling: {date: 2026-12-01, source: "owner, in the cc:course-choice session (on ccarroll; as relayed by that session, not checkable from jhu-dell), 2026-12-01 22:51:17 EST: 'course-local registry should not use Lev but Lvl.  You understand me?'; 22:56:44 EST: 'yes, and the registry's seven Lev names too' (the course's ruling course-local-lvl-not-lev). Adopted in the econ-ark-tools session: the owner, typed 2026-12-02 before 11:18:02 EST, answering whether to commit, push and merge v15.4.0 and whether rule A should carry the growth narrowing: 'yes to both'", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}

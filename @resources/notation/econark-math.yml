@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.5.0. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.5.1. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -378,7 +378,7 @@ project:
     '\risky': '\mathbf{r}'
     '\riskyELog': '\risky'
     '\riskyELvl': '\boldsymbol{r}'
-    '\riskyELev': '{\riskyELvl}'
+    '\riskyELev': '\riskyELvl'
     '\riskyshare': '{\varsigma}'
     '\splurge': '\gimel'
     '\riskyvar': '\std^{2}_{\risky}'
@@ -398,8 +398,8 @@ project:
     '\Wage': '{\mathsf{W}}'
     '\wage': '{\mathsf{w}}'
     '\taxRte': '\tau'
-    '\TaxRte': '{\taxRte}'
-    '\tax': '{\taxRte}'
+    '\TaxRte': '\taxRte'
+    '\tax': '\taxRte'
     '\taxFree': '\cancel{\taxRte}'
     '\Alt': '\grave'
     '\urate': '{\mho}'
@@ -456,7 +456,7 @@ project:
     '\TaxLump': '\mathsf{T}'
     '\taxLump': '\mathsf{t}'
     '\TaxLvl': 'T'
-    '\TaxLev': '{\TaxLvl}'
+    '\TaxLev': '\TaxLvl'
     '\age': '\mathrm{s}'
     '\Debt': 'D'
     '\Knwl': '\mathcal{K}'
