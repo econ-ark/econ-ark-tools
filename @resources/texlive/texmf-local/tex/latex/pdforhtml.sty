@@ -68,15 +68,18 @@
 \fi
 
 
-\definecolor{darkblue}{rgb}{0.1,0.094,0.3}
+% PDF link colors (owner, 2026-12-06): from econark-linkcolors.sty when it is on the search path, and
+% otherwise the same colors, written here so that a copy of this file that travels without it still builds.
+% Keep the two in step (econark-linkcolors.sty lists every copy).
+\RequirePackage{color}
+\definecolor{darkblue}{rgb}{0.1,0.094,0.3} % the link colors until 2026-12, kept for documents that name them
 \definecolor{darkred}{rgb}{0.3,0,0}
-\hypersetup{colorlinks=true,           % put a box around links
-  linkbordercolor = {1 0 0}, % the box will be red
-  pdfborder = {1 0 0},       % 
-  % bookmarks=true,            % PDF will contain an index on the RHS
-  urlcolor=darkred,
-  citecolor=darkblue,
-  linkcolor=darkred
+\IfFileExists{econark-linkcolors.sty}{\RequirePackage{econark-linkcolors}}{%
+  \definecolor{linkblue}{rgb}{0.12157,0.30196,0.58039}%     #1F4D94
+  \definecolor{linkburgundy}{rgb}{0.54510,0.11765,0.24706}% #8B1E3F
+  \hypersetup{colorlinks=true, pdfborder={0 0 0},
+    linkcolor=linkblue, citecolor=linkblue,
+    urlcolor=linkburgundy, filecolor=linkburgundy, runcolor=linkburgundy}%
 }
 
 \provideboolean{Web}

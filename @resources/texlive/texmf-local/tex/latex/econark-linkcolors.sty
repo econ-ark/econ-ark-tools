@@ -1,0 +1,24 @@
+% -*- mode: LaTeX; TeX-PDF-mode: t; -*-
+% Econ-ARK's PDF link colors (owner, 2026-12-06): colored text, no boxes. Links within the document and
+% citations are a muted blue, #1F4D94; links that leave it (web addresses, other files, run: links, and
+% xr-hyper references into another PDF) are burgundy, #8B1E3F. Given as rgb, because xcolor may not be loaded.
+%
+% This is the one place to change them. A setup file loads it with a fallback, so that a copy of the setup
+% file that travels without this one still builds, with the same colors written into the fallback:
+%   \IfFileExists{econark-linkcolors.sty}{\RequirePackage{econark-linkcolors}}{<the same colors>}
+% Here econark-make4ht.sty and pdforhtml.sty do that. The book (intertemporal-choice.github.io) builds
+% without these files and sets the same colors in its code/build_pdf.py. When the colors change, change
+% those fallbacks, llorracc/texmf-local's setup files and the book with this file.
+%
+% Load it after hyperref; loaded before, it sets the colors at \begin{document}, if hyperref is loaded by then.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{econark-linkcolors}[2026/12/06 Econ-ARK PDF link colors]
+\RequirePackage{color}
+\definecolor{linkblue}{rgb}{0.12157,0.30196,0.58039}     % #1F4D94
+\definecolor{linkburgundy}{rgb}{0.54510,0.11765,0.24706} % #8B1E3F
+\newcommand{\econarkLinkColors}{\hypersetup{colorlinks=true, pdfborder={0 0 0},
+  linkcolor=linkblue, citecolor=linkblue,
+  urlcolor=linkburgundy, filecolor=linkburgundy, runcolor=linkburgundy}}
+\@ifpackageloaded{hyperref}{\econarkLinkColors}{%
+  \AtBeginDocument{\@ifpackageloaded{hyperref}{\econarkLinkColors}{}}}
+\endinput
