@@ -1,7 +1,14 @@
 \RequirePackage{ifthen}
 
 
-\providecommand{\handoutHeader}{{\tiny \noindent $^\copyright$~\href{https://www.econ2.jhu.edu/people/ccarroll/}{Christopher D. Carroll} \hfill \href{https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes}{\jobname}}\medskip\medskip
+% The header links the handout's name to its own GitHub Pages when \handoutHome (below) lists it, and to the
+% econ2 listing otherwise (owner, 2026-12-10).
+\providecommand{\handoutHeader}{{\tiny \noindent $^\copyright$~\href{https://www.econ2.jhu.edu/people/ccarroll/}{Christopher D. Carroll} \hfill
+  \ifcsname llorracc@handout@home@\jobname\endcsname%
+    \href{https://llorracc.github.io/\jobname/}{\jobname}%
+  \else
+    \href{https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes}{\jobname}%
+  \fi}\medskip\medskip
 }
 
 % Make the title, either from \jobname.title or from the argument 
