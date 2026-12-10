@@ -1,3 +1,23 @@
+% Option handoutheadings (owner, 2026-12-10): headings one size step below the class's, so that a section
+% heading fits on one line more often. A handout turns it on with \usepackage[handoutheadings]{llorracc-handouts};
+% exams, questions and other documents that load this file without the option keep the class's sizes.
+% With econark.cls at 12 pt, section 17.28 pt bold becomes 14.4 pt bold and subsection 14.4 pt regular becomes
+% 12 pt bold; the third level stays 12 pt italic. The class's levels are exactly one step apart, so a smaller
+% section alone would match the subsection: every level moves, and bold keeps the second level apart from the
+% third.
+\newif\ifllorracc@handoutheadings
+\DeclareOption{handoutheadings}{\llorracc@handoutheadingstrue}
+\ProcessOptions\relax
+\ifllorracc@handoutheadings
+  \ifdefined\setkomafont
+    \setkomafont{section}{\normalfont\large\bfseries}%
+    \setkomafont{subsection}{\normalfont\normalsize\bfseries}%
+    \setkomafont{subsubsection}{\normalfont\normalsize\itshape}%
+  \else
+    \PackageWarning{llorracc-handouts}{Option handoutheadings needs a KOMA-Script class such as econark; ignored}%
+  \fi
+\fi
+
 \RequirePackage{ifthen}
 
 
