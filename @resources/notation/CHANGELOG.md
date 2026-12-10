@@ -3,6 +3,23 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.6.0 — 2026-12-10
+
+MINOR: three new rows for labor supply, for the book's Consumption and Labor Supply and RBC-Prescott chapters; no
+existing macro prints differently.
+- **The Frisch elasticity is `\FrischElas` = η** (new row frisch-elasticity), scoped to documents that write no
+  `\extElas`: η stays the externality elasticity wherever the two meet (letter-locality). Neither labor-supply page
+  writes `\extElas`. ConsAndLaborSupply's other η, ζ/(1−ζ), is rewritten there with ζ (`\leiShare`), so it needs no row.
+- **An occupation's wage growth relative to the average is `\WGroFacRel` = 𝛤** (new row wage-growth-relative, scoped
+  to ConsAndLaborSupply): G_i = G𝛤_i, beside roman G (`\WGroFac`). Italic by rule C; the chapter wrote upright Γ.
+- **The weight on the disutility of work is `\labDisWgt` = B** (new row labor-disutility-weight), in
+  u = log c − B l^{1+1/η}/(1+1/η). It prints as the generic `\BNrm` does.
+- The owner, in the cc_ConsAndLaborSupply session (as relayed by it), 2026-12-09 12:56:08 EST: "I think we need a
+  registry entry for the Frisch elasticity, if we don't have one already -- make a suggestion"; 13:08:45 EST: "yes to
+  all registry choices". The relayed draft wrote wage growth as 𝖦; the rows write roman G, as `\WGroFac` prints.
+- Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit,
+  push and merge v15.6.0: "yes to 1, commit push and merge v15.6.0".
+
 ## v15.5.1 — 2026-12-02
 
 PATCH: four retired aliases print again exactly as their old names did.
