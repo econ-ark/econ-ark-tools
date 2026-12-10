@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.5.1. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.6.0. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -407,6 +407,9 @@ project:
     '\Labor': '\LLvl'
     '\labor': 'l'
     '\leisure': 'z'
+    '\FrischElas': '\eta'
+    '\WGroFacRel': '\varGamma'
+    '\labDisWgt': 'B'
     '\itcRte': '\chi'
     '\savRte': '\mathsf{s}'
     '\netWorth': '\mathsf{n}'

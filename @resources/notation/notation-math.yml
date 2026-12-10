@@ -1,4 +1,4 @@
-# notation-math.yml — AUTO-GENERATED from notation.yml v15.5.1. DO NOT EDIT.
+# notation-math.yml — AUTO-GENERATED from notation.yml v15.6.0. DO NOT EDIT.
 # Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 # Consume via `extends: [<path>/notation-math.yml]` in your myst.yml.
 # Regenerate: python @resources/notation/gen/gen_myst.py
@@ -57,6 +57,7 @@ project:
     '\extElas': '\eta'
     '\FHWChFix': '\text{FHWC}_{\WGroFachFix}'
     '\FHWCWGro': '\text{FHWC}_{\WGroFac}'
+    '\FrischElas': '\eta'
     '\GIChFix': '\text{GIC}_{\WGroFachFix}'
     '\GICWGro': '\text{GIC}_{\WGroFac}'
     '\GoldRule': '\bar{\bar{#1}}'
@@ -91,6 +92,7 @@ project:
     '\UnempLbl': '\mathrm{u}'
     '\labor': 'l'
     '\LNrm': 'L'
+    '\labDisWgt': 'B'
     '\labShare': '\nu'
     '\tightness': '\mathrm{tgt}'
     '\leisure': 'z'
@@ -194,6 +196,7 @@ project:
     '\WGroFac': '\mathrm{G}'
     '\WGroFachFix': '\mathring{\WGroFac}'
     '\WGroRtehFix': '\mathring{\mathrm{g}}'
+    '\WGroFacRel': '\varGamma'
     '\WGroShortfall': '\mathfrak{a}'
     '\wbar': 'o'
     '\wbarNxt': '\wbar\Nxt'

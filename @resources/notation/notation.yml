@@ -20,8 +20,11 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.5.1       # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-12-02   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.6.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-12-10   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.6.0: labor supply: the Frisch elasticity \FrischElas = η (scoped), an
+                        #        occupation's relative wage growth \WGroFacRel = 𝛤 (scoped), the weight
+                        #        on the disutility of work \labDisWgt = B (owner, 2026-12-09)
                         # 15.5.1: retired aliases of one-symbol macros (\TaxLev, \TaxRte, \tax, \riskyELev)
                         #        lose their braces, so KaTeX tucks a subscript as it did before
                         # 15.5.0: taxes: \taxRte = τ (\TaxRte, \tax retired aliases); the lump-sum tax a
@@ -1663,6 +1666,31 @@ symbols:
     aliases: ["NARK's z for leisure", "the leisure share is ζ (\\leiShare)"]
     conflicts_checked: "z was the matching elasticity (2026-08-30), which moves to ϖ in the same ruling; \\zNrm is only the generic normalized z"
     ruling: {date: 2026-11-03, source: "owner, in the cc:course-choice session, 08:08:44 EST: 'z for leisure; elasticity takes ϖ'; adopted in the econ-ark-tools session, 2026-11-04 19:20:49 EST: 'adopt them'", rationale: "as NARK and the course write it"}
+
+  frisch-elasticity:
+    gloss: "the Frisch elasticity of labor supply: the elasticity of hours l (\\labor) with respect to the wage 𝖶 (\\Wage), holding the marginal utility of wealth fixed. With separable utility that is holding consumption fixed: z/l (\\leisure) under log Cobb-Douglas utility in consumption and leisure, and η itself under u = log c − B l^{1+1/η}/(1+1/η) (\\labDisWgt). A number, so italic (rule C)"
+    define: "η = ∂log l/∂log 𝖶 |_{λ fixed}"
+    latex: {macro: '\FrischElas', expansion: '\eta'}
+    unicode: 'η'
+    scope: "documents that write no \\extElas: the pages on labor supply (in the book, ConsAndLaborSupply and RBC-Prescott) and questions on labor supply"
+    conflicts_checked: "New in v15.6.0. η is \\extElas, the externality elasticity (Romer86, LucasGrowth, Endogenous); that row has no scope, so it keeps η wherever the two meet (letter-locality, 2026-11-17). Neither labor-supply page of the book writes \\extElas (main 28b5f2a). No other row or macro prints η (checked 2026-12-09 at fd541074). The book's other η's are throwaway letters on pages without labor supply (as reported by cc_ConsAndLaborSupply): regression coefficients in TractableBufferStock, a small perturbation in Habits, a variance combination in Portfolio-Multi-CRRA. ConsAndLaborSupply's own η, ζ/(1−ζ) (27 η's at 28b5f2a), is rewritten with ζ (\\leiShare), so that chapter uses η only for this. Passed over: γ (the BufferStockTheory and HAFiscal dialect for risk aversion), ε and ρ (RBC-Prescott's productivity innovation and persistence), ι (it reads as the index i)."
+    ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'; 12:56:08 EST: 'I think we need a registry entry for the Frisch elasticity, if we don't have one already -- make a suggestion'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  wage-growth-relative:
+    gloss: "an occupation's wage growth factor relative to the average: G_i = G𝛤_i, where G is wage growth (\\WGroFac). A number, so italic (rule C)"
+    define: "𝛤_i = G_i/G"
+    latex: {macro: '\WGroFacRel', expansion: '\varGamma'}
+    unicode: '𝛤'
+    scope: "ConsAndLaborSupply"
+    conflicts_checked: "New in v15.6.0. Upright Γ is the growth factor's powerlaw/HARK dialect (the growth-factor row), which no book page writes as an object; italic 𝛤 (\\varGamma) is in no row or macro (checked 2026-12-09 at fd541074). The chapter writes upright Γ beside roman G, \\WGroFac_{i} = \\WGroFac\\Gamma_{i} (9 uses at the book's 28b5f2a); rule C makes it italic, as \\ADElas became 𝛺."
+    ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'; 12:56:08 EST: 'for other raw characters (η and Γ, e.g.) figure out what they are mathematically and propose registry macros for them'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  labor-disutility-weight:
+    gloss: "the weight on the disutility of work in u = log c − B l^{1+1/η}/(1+1/η) (η is \\FrischElas), whose intratemporal condition is 𝖶/c = B l^{1/η}. A number, so italic (rule C)"
+    latex: {macro: '\labDisWgt', expansion: 'B'}
+    unicode: 'B'
+    conflicts_checked: "New in v15.6.0. No row prints B (checked 2026-12-09 at fd541074); italic B is otherwise only the generic \\BNrm of econark-shortcuts.sty, which has no meaning and prints the same (as D for \\Debt, v14.1.0)."
+    ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
 
   investment-tax-credit:
     gloss: "investment tax credit rate: the fraction of its spending on new capital that the tax code returns to the firm"
