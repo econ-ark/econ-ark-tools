@@ -59,6 +59,22 @@ orig_path="$tmpdir/econ-ark-tools"
 echo "Cloning repository..."
 git clone --depth 1 "$repo_url" || { echo "Failed to clone repository"; exit 1; }
 popd > /dev/null || { echo "Failed to return to original directory"; exit 1; }
+# Name the commit copied, so that the consuming repo's commit can cite it (2026-12-10)
+src_commit="$(git -C "$orig_path" rev-parse HEAD)" || { echo "Failed to read the cloned commit"; exit 1; }
+echo "Copying @resources from econ-ark-tools commit $src_commit"
+
+# Resolve symlinks into a staging copy, so rsync never has to follow one (2026-12-10). macOS's own
+# rsync (openrsync) exits 23 under --copy-links --checksum on a good symlink ("hash_file_by_path:
+# Too many levels of symbolic links"), e.g. texmf-local/tex/latex/econark-notation.sty. tar -h
+# follows links with GNU and BSD tar alike, and fails loudly on a dangling one.
+src_path="$tmpdir/stage"
+mkdir "$src_path" || { echo "Failed to create the staging directory"; exit 1; }
+( cd "$orig_path/@resources" && tar -chf - . ) | ( cd "$src_path" && tar -xf - )
+stage_rc=("${PIPESTATUS[@]}")
+if [[ ${stage_rc[0]} -ne 0 || ${stage_rc[1]} -ne 0 ]]; then
+    echo "ERROR: could not copy @resources with its symlinks resolved (a dangling symlink?). Aborting without touching $dest_path." >&2
+    exit 1
+fi
 
 # Prepare destination
 [[ ! -d "$dest_path/@resources" ]] && mkdir  "$dest_path/@resources" 
@@ -77,21 +93,21 @@ fi
 
 # rsync options
 opts=(
-    --copy-links --recursive --owner --group --human-readable --verbose
+    --recursive --owner --group --human-readable --verbose
     --exclude="'old'" --exclude="'.DS_Store'" --exclude="'auto'" --exclude="'*~'"
     --exclude="*.tmp" 
     --checksum --delete --itemize-changes --out-format="'%i %n%L'"
 )
 
 # Check for deletions
-cmd_dryrun="rsync --dry-run ${opts[*]} $orig_path/@resources/ $dest_path/@resources/"
+cmd_dryrun="rsync --dry-run ${opts[*]} $src_path/ $dest_path/@resources/"
 echo 'cmd_dryrun='"$cmd_dryrun"
 
-# Capture rsync's own exit status: a failure here (e.g. a dangling symlink under
-# --copy-links, which rsync reports as code 23) must not be swallowed by the
+# Capture rsync's own exit status: a failure here must not be swallowed by the
 # pipeline, or the run reports success having transferred nothing.
 dryrun_out="$(eval "$cmd_dryrun")" || {
     echo "ERROR: rsync dry-run failed (exit $?). Aborting without touching $dest_path." >&2
+    [[ -z "$dryrun" ]] && chmod -Rf u-w "$dest_path/@resources"
     exit 1
 }
 deletions="$(printf '%s\n' "$dryrun_out" | grep -i deleting)"
@@ -99,12 +115,19 @@ deletions="$(printf '%s\n' "$dryrun_out" | grep -i deleting)"
 if [[ -n "$deletions" ]]; then
     echo -e "\nThe following files would be deleted:\n$deletions\n"
     if [[ -z "$dryrun" ]]; then
-        read -p "Hit return to continue, Ctrl-C to abort" -r
+        # With no terminal, read gets end-of-file; that is not a yes (2026-12-10). Before, the deletions went ahead.
+        if ! read -p "Hit return to continue, Ctrl-C to abort" -r; then
+            echo >&2
+            echo "No answer (standard input is not a terminal): not deleting. Aborting without touching $dest_path." >&2
+            echo "To confirm without a terminal, pipe in a newline: printf '\n' | $0 $*" >&2
+            chmod -Rf u-w "$dest_path/@resources"
+            exit 1
+        fi
     fi
 fi
 
 # Perform rsync
-cmd="rsync $dryrun ${opts[*]} $orig_path/@resources/ $dest_path/@resources/"
+cmd="rsync $dryrun ${opts[*]} $src_path/ $dest_path/@resources/"
 echo "$cmd"
 eval "$cmd" | grep '^>f.*c' | tee >(awk 'BEGIN {printf "\n"}; END { if (NR == 0) printf "\nNo file(s) changed\n\n"; else printf "\nSome file(s) changed\n\n"}')
 # PIPESTATUS[0] is rsync's status; the pipeline's own status is grep's, which is
@@ -118,10 +141,10 @@ rsync_rc=${PIPESTATUS[0]}
 if [[ $rsync_rc -ne 0 ]]; then
     echo >&2
     echo "ERROR: rsync exited $rsync_rc -- $dest_path/@resources may be incompletely updated." >&2
-    echo "       (code 23 = some files/attrs not transferred; a dangling symlink" >&2
-    echo "        under --copy-links is the usual cause.)" >&2
+    echo "       (code 23 = some files/attrs not transferred.)" >&2
     exit "$rsync_rc"
 fi
 
-# Ensure temporary directory is removed on script exit
-trap 'rm -rf -- "$tmpdir"' EXIT
+if [[ -z "$dryrun" ]]; then
+    echo "@resources now matches econ-ark-tools commit $src_commit"
+fi
