@@ -11,7 +11,8 @@
 #     define:  "<defining equation, unicode>"          # optional
 #     latex:   {macro: '\Xyz', expansion: '<latex>', args: N}   # optional (glosses may omit); args if it takes #1..
 #     unicode: '<glyph(s)>'
-#     plain:   '<name for terminals and code>'           # optional; where unicode needs a combining underline
+#     plain:   '<name for terminals and code>'           # optional; where unicode needs a combining underline,
+#                                                          # or a language the project uses cannot read it as a name
 #     python:  '<HARKishName>'                          # optional; PROPOSED if not in use
 #     aliases: ["<sanctioned alternates + where>"]      # optional
 #     dialects: {<key>: {expansion, home, note, status}}   # optional; DECLARED divergences
@@ -20,8 +21,11 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.6.0       # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-12-10   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.7.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-12-16   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.7.0: plain names for TractableBufferStock's objects in code: G_hfix for G̊; a
+                        #        row for ℧ (\urate), p_unemp; plain now also covers a glyph that code
+                        #        cannot use as a name (owner, 2026-12-15)
                         # 15.6.0: labor supply: the Frisch elasticity \FrischElas = η (scoped), an
                         #        occupation's relative wage growth \WGroFacRel = 𝛤 (scoped), the weight
                         #        on the disutility of work \labDisWgt = B (owner, 2026-12-09)
@@ -318,6 +322,16 @@ symbols:
     python: 'UnempPrb'
     conflicts_checked: "Was 'probability of the zero-income event', python pZero (used nowhere in HARK). HARK's UnempPrb is this object; the probability of the worst income is \\pWorst (HARK's WorstIncPrb). The two coincide when ξ_u = 0. Bears out the HARK-session ruling of 2026-10-20 16:01: 'it is improper to include the unemployment shock as just another value of the transitory shock'."
     ruling: {date: 2026-10-22, source: "owner, in the econ-ark-tools session, 2026-10-22 07:31:41 EDT: ℘ is the probability of unemployment (HARK UnempPrb), chosen over the probability of zero income. Earlier: 2026-07-14, T5"}
+
+  unemployment-prob-permanent:
+    gloss: "the probability that an employed consumer becomes unemployed for good; not ℘ (\\pZero), which in BST is the probability of an unemployment event that lasts one period"
+    latex: {macro: '\urate', expansion: '{\mho}'}
+    unicode: '℧'
+    plain: 'p_unemp'
+    python: 'UnempPrb'
+    scope: "TractableBufferStock and code for its model"
+    conflicts_checked: "\\urate is econark-shortcuts.sty's, with this print; the row records it and changes no print. python: HARK's TractableConsumerType takes this object as UnempPrb, the name HARK's other types use for ℘, so the two rows share it. No row has the plain name p_unemp; bellman-dev's buffer-stock stage writes ℘ as p_zero, which is in no row here."
+    ruling: {date: 2026-12-15, source: "owner, in the jd_bellman-dev session on jhu-dell, 2026-12-15 17:32:41 EST: 'tell the tractable session to fix its letters per your recommendations', and 17:54:57 EST: 'I approve of all your recommendations and want to implement them' (relayed to the jd_TractableBufferStock session and checked there). This change: owner, in the jd_TractableBufferStock session, 2026-12-16 08:47:54 EST, on its text as shown: 'yes, make the fixes and open the PR'", rationale: "a stage file needs names that code can read"}
 
   mpc-min:
     gloss: "limiting MPC as m→∞ (PF MPC); pessimist/lower-bound underline"
@@ -1293,6 +1307,7 @@ symbols:
     define: "G̊ = G/℧̸ (℧̸ = 1 − ℧, \\erate)"
     latex: {macro: '\WGroFachFix', expansion: '\mathring{\WGroFac}'}
     unicode: 'G̊'
+    plain: 'G_hfix'
     scope: "documents that write no survival-ring macro (\\DiscFacEff, \\APFacEff, \\RPFacEff, \\GPFacEff, \\GPFacLiv, \\RfreeEff, \\rfreeEff, \\discRteEff, \\PDVEff): in the course, TractableBufferStock"
     conflicts_checked: "New in v14.3.0. The ring's unscoped meaning is the survival-inclusive variant (the ring rule); TractableBufferStock writes no survival-ring macro, so this second meaning is scoped (accent-locality). Read as the survival ring itself, the rows would need no scope but would take the …Eff names, against the owner's …hFix names. Uses, counted by cc:course-choice in the book's TractableBufferStock page (fc6352e) and the handout (cdec191): page 62, handout 62."
     ruling: {date: 2026-11-18, source: "owner, in the cc:course-choice session (as relayed by that session, from ccarroll; not checkable from jhu-dell), 2026-11-18 23:03:12 EST: 'I accept all of your recommendations', and 23:03:18 EST: 'implement them'; recommendation 18 reads 'one registry batch: TractableBufferStock's own objects (its page's 36 and its handout's 49 overlap), with \\vEndFunc and \\PIHMPC'. Rows proposed by cc:course-choice (llorracc/workspace-course-choice 7190e07, notation/registry-changes-2026-11-18_TractableBufferStock.md); merged under the owner's 2026-11-17 20:18:01 EST '3. yes, merge' (registry PRs that add the course's proposed rows merge once CI passes). The names (…hFix) and the ring: the owner's rulings of 2026-11-08, 16:17:09 and 16:25:48 EST, as cc:course-choice reports them", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}

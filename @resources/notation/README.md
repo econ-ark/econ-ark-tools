@@ -169,7 +169,8 @@ symbols:
 `plain` is the name to use in terminals, plain-text prose and code where `unicode` needs a
 combining underline (U+0332), which many terminals draw under the next cell: `κ_min` for κ̲,
 `a_Nat` for a̲_Nat. It is never pasted into LaTeX as it stands. Marks above a letter (m̂, κ̄, q̃)
-draw correctly and get no `plain`.
+draw correctly and get no `plain`, unless code in a language the project uses cannot read the glyph as a
+name: `G_hfix` for G̊ and `p_unemp` for ℧, which the stage files of the `bellman-dev` project write.
 
 **Retired names are recorded** (owner, 2026-11-30). When a document stops writing a name of its own (an `@local`
 macro, a shortcut's name, or a name from an older style file such as econtexShortcuts) and writes the registry's

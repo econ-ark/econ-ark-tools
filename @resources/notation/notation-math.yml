@@ -1,4 +1,4 @@
-# notation-math.yml — AUTO-GENERATED from notation.yml v15.6.0. DO NOT EDIT.
+# notation-math.yml — AUTO-GENERATED from notation.yml v15.7.0. DO NOT EDIT.
 # Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 # Consume via `extends: [<path>/notation-math.yml]` in your myst.yml.
 # Regenerate: python @resources/notation/gen/gen_myst.py
@@ -177,6 +177,7 @@ project:
     '\tranShkNxt': '\tranShkAll\Nxt'
     '\uInvEuPermShk': '{\PowMean_{1-\CRRA}[\permShk]}'
     '\pZero': '\wp'
+    '\urate': '{\mho}'
     '\UpdatePrb': '\varPi'
     '\uFunc': '\mathrm{u}'
     '\uPPP': '\mathrm{u}^{\prime\prime\prime}'

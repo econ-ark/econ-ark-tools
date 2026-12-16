@@ -3,6 +3,15 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.7.0 — 2026-12-16
+
+MINOR: names in code for two of TractableBufferStock's objects; no existing macro prints differently.
+- **G̊ (`\WGroFachFix`) gets the plain name `G_hfix`.**
+- **℧ (`\urate`) gets a row** (new row unemployment-prob-permanent), scoped to TractableBufferStock, with the plain
+  name `p_unemp`. ℘ (`\pZero`) is unchanged: in BST, the probability
+  of an unemployment event that lasts one period.
+- **`plain` also covers a glyph that code cannot read as a name** (README, the schema's note).
+
 ## v15.6.0 — 2026-12-10
 
 MINOR: three new rows for labor supply, for the book's Consumption and Labor Supply and RBC-Prescott chapters; no
