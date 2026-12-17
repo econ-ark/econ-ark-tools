@@ -3,6 +3,24 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.8.0 — 2026-12-17
+
+MINOR: two new rows for the book's chapter Uncertainty, Risk Aversion, and Prudence; no existing macro prints
+differently.
+- **The Pratt-Arrow risk premium is `\RiskPrem` = π\*** (new row risk-premium-pratt): u(c̄ − π\*) = 𝔼[u(c̄ + ε)],
+  approximately absolute risk aversion times half the variance. Scoped to documents that write no inflation π, under
+  the π convention (2026-11-05), as `\UpdatePrb` is.
+- **Kimball's precautionary premium is `\PrecPrem` = μ\*** (new row precautionary-premium-kimball):
+  u′(c̄ − μ\*) = 𝔼[u′(c̄ + ε)], approximately absolute prudence times half the variance. Scoped to documents that
+  write no `\logmNrmEx` (bold μ), which keeps μ where the two meet (letter-locality).
+- **Both are braced, star included** (`{\pi^{*}}`, `{\mu^{*}}`): they print as the chapter's `\pi^{*}` and `\mu^{*}` in
+  each of its uses, and a power such as `\RiskPrem^{2}` compiles instead of stopping on a double superscript.
+- The term: "precautionary premium" alone stays banned in the powerlaw corpus and buffer-stock expositions
+  (terminology.yml); this row is Kimball's own premium, for pages outside that scope.
+- The owner, in the cc_intertemporal-choice session, typed 2026-12-17 17:11:36 EST (checked here with
+  claude-relay-check): "2. I think \RiskPrem and \PrecPrem should go in the registry, and nothing else from your table
+  of 8". The glyphs are the chapter's, as that session proposed.
+
 ## v15.7.0 — 2026-12-16
 
 MINOR: names in code for two of TractableBufferStock's objects; no existing macro prints differently.
