@@ -21,8 +21,11 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.7.0       # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-12-16   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.8.0       # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-12-17   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.8.0: the risk premium \RiskPrem = π* (scoped: no inflation π) and Kimball's
+                        #        precautionary premium \PrecPrem = μ* (scoped: no \logmNrmEx), for the
+                        #        book's chapter Uncertainty, Risk Aversion, and Prudence (owner, 2026-12-17)
                         # 15.7.0: plain names for TractableBufferStock's objects in code: G_hfix for G̊; a
                         #        row for ℧ (\urate), p_unemp; plain now also covers a glyph that code
                         #        cannot use as a name (owner, 2026-12-15)
@@ -1706,6 +1709,24 @@ symbols:
     unicode: 'B'
     conflicts_checked: "New in v15.6.0. No row prints B (checked 2026-12-09 at fd541074); italic B is otherwise only the generic \\BNrm of econark-shortcuts.sty, which has no meaning and prints the same (as D for \\Debt, v14.1.0)."
     ruling: {date: 2026-12-09, source: "owner, in the cc_ConsAndLaborSupply session (on ccarroll; as relayed by that session; not checkable from jhu-dell), 2026-12-09 13:08:45 EST: 'yes to all registry choices', answering: 'Which of these do you want: η for the Frisch elasticity; rewriting with ζ instead of keeping a letter for the ratio; `\\WGroFacRel` as italic 𝛤; and `\\labDisWgt` for B?'. Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit, push and merge v15.6.0: 'yes to 1, commit push and merge v15.6.0'.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  risk-premium-pratt:
+    gloss: "the Pratt-Arrow risk premium: the cut in certain consumption that leaves the consumer exactly as badly off as a mean-zero risk ε around consumption c̄ does, so it measures willingness to pay to have the risk removed. For a small risk it is absolute risk aversion, −u″/u′, times half the variance σ² (\\std). The star is part of the symbol. A number, so italic (rule C). Pratt (1964)"
+    define: "u(c̄ − π*) = 𝔼[u(c̄ + ε)];  π* ≈ (σ²/2)(−u″(c̄)/u′(c̄))"
+    latex: {macro: '\RiskPrem', expansion: '{\pi^{*}}'}
+    unicode: 'π*'
+    scope: "documents that write no inflation π: under the π convention a document that writes inflation gives this object another letter, declared in its own macro file (as for \\UpdatePrb)"
+    conflicts_checked: "New in v15.8.0. No row or shared macro prints π (checked 2026-12-17 at d7b5ecbd): \\matchElas is ϖ, and \\UpdatePrb's Π carries this row's scope. π is inflation by convention (terminology.yml, 2026-11-05), so the row holds only where no inflation is written. The book's chapter Uncertainty, Risk Aversion, and Prudence writes π only as π*, on 8 lines, and writes no inflation (the book's main f06f08f). Braced: in each of the chapter's uses the macro prints exactly as its \\pi^{*} (pdflatex box sizes, 2026-12-17), and a power, \\RiskPrem^{2}, compiles instead of stopping on a double superscript; a subscript sits after the star rather than under it, which no page writes."
+    ruling: {date: 2026-12-17, source: "owner, in the cc_intertemporal-choice session (on ccarroll), typed 2026-12-17 17:11:36 EST and checked here with claude-relay-check: '2. I think \\RiskPrem and \\PrecPrem should go in the registry, and nothing else from your table of 8', answering that session's proposal of rows, with the chapter's glyphs, for eight objects its chapter Uncertainty, Risk Aversion, and Prudence writes as raw letters (proposed here in its mail 20261217-173354-ccarroll-a138).", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
+
+  precautionary-premium-kimball:
+    gloss: "Kimball's precautionary premium: the cut in certain consumption that raises marginal utility as much as a mean-zero risk ε around consumption c̄ raises expected marginal utility, so a consumer facing the risk acts, at the margin, like one with no risk and μ* less consumption. For a small risk it is absolute prudence, −u‴/u″, times half the variance σ² (\\std). Under CRRA utility absolute prudence, (ϱ+1)/c̄, exceeds absolute risk aversion, ϱ/c̄, so for a small risk μ* > π* (\\RiskPrem). The star is part of the symbol. A number, so italic (rule C). Kimball (1990)"
+    define: "u′(c̄ − μ*) = 𝔼[u′(c̄ + ε)];  μ* ≈ (σ²/2)(−u‴(c̄)/u″(c̄))"
+    latex: {macro: '\PrecPrem', expansion: '{\mu^{*}}'}
+    unicode: 'μ*'
+    scope: "documents that write no \\logmNrmEx: bold μ, log excess resources, has no scope, so it keeps μ wherever the two meet (letter-locality)"
+    conflicts_checked: "New in v15.8.0. The only other μ in a row is \\logmNrmEx, bold μ (log excess resources). Weight and the star set the two apart, but rule B gives weight a meaning, so they are kept to different documents. No shared macro prints an italic μ (checked 2026-12-17 at d7b5ecbd); the legacy econark_demacro_demacro.sty still gives \\IncUnemp μ, which econark-shortcuts.sty prints as ξ_u, and no file here loads it. The book's chapter writes μ only as μ*, on 8 lines, and writes no \\logmNrmEx (the book's main f06f08f). Braced, as \\RiskPrem is. Terminology: 'precautionary premium' alone is banned in the powerlaw corpus and buffer-stock expositions (terminology.yml, 2026-07-16), whose sanctioned 'Kimball Precautionary Premium (KPP)' named the powerlaw draft's J, the buffer stock's adjustment, a different object that left the registry in v5.0.0; this row is Kimball's own premium, named as he named it, for pages outside that scope. notation-lint.sh cannot read scopes and flags the bare term anywhere it is run."
+    ruling: {date: 2026-12-17, source: "owner, in the cc_intertemporal-choice session (on ccarroll), typed 2026-12-17 17:11:36 EST and checked here with claude-relay-check: '2. I think \\RiskPrem and \\PrecPrem should go in the registry, and nothing else from your table of 8', answering that session's proposal of rows, with the chapter's glyphs, for eight objects its chapter Uncertainty, Risk Aversion, and Prudence writes as raw letters (proposed here in its mail 20261217-173354-ccarroll-a138).", rationale: "one definition for every document (the local-definitions rule, 2026-11-17)"}
 
   investment-tax-credit:
     gloss: "investment tax credit rate: the fraction of its spending on new capital that the tax code returns to the firm"

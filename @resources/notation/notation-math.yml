@@ -1,4 +1,4 @@
-# notation-math.yml — AUTO-GENERATED from notation.yml v15.7.0. DO NOT EDIT.
+# notation-math.yml — AUTO-GENERATED from notation.yml v15.8.0. DO NOT EDIT.
 # Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 # Consume via `extends: [<path>/notation-math.yml]` in your myst.yml.
 # Regenerate: python @resources/notation/gen/gen_myst.py
@@ -135,6 +135,7 @@ project:
     '\PopnGroFac': '\varXi'
     '\PopnGroRte': '\ell\varXi'
     '\PowMean': '{\mathcal{M}}'
+    '\PrecPrem': '{\mu^{*}}'
     '\PDV': '\mathbb{P}'
     '\PDVEff': '\mathring{\mathbb{P}}'
     '\PtyBroad': '\widehat{\PtyAgg}'
@@ -156,6 +157,7 @@ project:
     '\RBoro': '\bar{\Rfree}'
     '\Rfree': '\mathsf{R}'
     '\RNrmByG': '\mathcal{R}'
+    '\RiskPrem': '{\pi^{*}}'
     '\SLvl': '\boldsymbol{S}'
     '\savRte': '\mathsf{s}'
     '\sepRte': '\mathrm{sep}'

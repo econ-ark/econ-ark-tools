@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.7.0. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.8.0. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -607,11 +607,13 @@ project:
     '\Nxt': '_{\prdNxt}'
     '\Now': '_{\prdt}'
     '\permShkNxt': '\psi\Nxt'
+    '\PrecPrem': '{\mu^{*}}'
     '\mBalLvl': '\check{m}'
     '\mNrmEx': '\ddot{m}'
     '\mNrmMin': '\underline{m}'
     '\mNrmNxt': 'm\Nxt'
     '\mNrmNow': 'm\Now'
+    '\RiskPrem': '{\pi^{*}}'
     '\tranShkNxt': '\tranShkAll\Nxt'
     '\wbar': 'o'
     '\wbarNxt': '\wbar\Nxt'
