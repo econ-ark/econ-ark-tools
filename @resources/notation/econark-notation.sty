@@ -1,17 +1,22 @@
-% econark-notation.sty — AUTO-GENERATED from notation.yml v15.8.0. DO NOT EDIT.
+% econark-notation.sty — AUTO-GENERATED from notation.yml v15.9.0. DO NOT EDIT.
 % Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 % Uses \providecommand: defers to any macro already defined (e.g. by
 % econark-shortcuts.sty). Load alone/first for the registry's base dialect.
 % Regenerate: python @resources/notation/gen/gen_latex.py
 
 \RequirePackage{cancel}
+\@ifundefined{mathscr}{\RequirePackage[mathscr]{eucal}}{}
 
 \providecommand{\ADElas}{\varOmega}  % ad-elasticity
+\providecommand{\jNrm}{j}  % adjustment-cost
+\providecommand{\jFunc}{\mathrm{j}}  % adjustment-cost-function
+\providecommand{\AdjCostPar}{\omega}  % adjustment-cost-parameter
 \providecommand{\age}{\mathrm{s}}  % age
 \providecommand{\TranShkAgg}{\varTheta}  % aggregate-transitory-shock
 \providecommand{\aNrmE}{a^{\EmpLbl}}  % assets-employed
 \providecommand{\aNrmNxt}{a\Nxt}  % assets-next
 \providecommand{\aNrmNow}{a\Now}  % assets-now
+\providecommand{\QAvg}{Q}  % average-q-tobin
 \providecommand{\bNrm}{b}  % bank-balances
 \providecommand{\bNrmE}{\bNrm^{\EmpLbl}}  % bank-balances-employed
 \providecommand{\bNrmNxt}{\bNrm\Nxt}  % bank-balances-next
@@ -24,6 +29,8 @@
 \providecommand{\kNrm}{k}  % capital
 \providecommand{\KNrm}{K}  % capital-aggregate
 \providecommand{\kLvl}{\boldsymbol{k}}  % capital-level
+\providecommand{\kapPrice}{\mathsf{P}}  % capital-price
+\providecommand{\kapPriceNet}{\mathscr{P}}  % capital-price-after-itc
 \providecommand{\kapShare}{\alpha}  % capital-share
 \providecommand{\CARA}{\upsilon}  % cara
 \providecommand{\qLo}{q_{0}}  % constraint-end-exponent
@@ -42,6 +49,8 @@
 \providecommand{\vk}{\lambda}  % costate-capital
 \providecommand{\CRRA}{\varrho}  % crra
 \providecommand{\diePrb}{\mathsf{d}}  % death-rate
+\providecommand{\deprAllow}{z}  % depreciation-allowance
+\providecommand{\DeprFac}{\daleth}  % depreciation-factor
 \providecommand{\deprRte}{\delta}  % depreciation-rate
 \providecommand{\DiscFac}{\beta}  % discount-factor
 \providecommand{\DiscFacEff}{\mathring{\DiscFac}}  % discount-factor-liv
@@ -58,6 +67,7 @@
 \providecommand{\extElas}{\eta}  % externality-elasticity
 \providecommand{\FHWChFix}{\text{FHWC}_{\WGroFachFix}}  % fhwc-h-fixed
 \providecommand{\FHWCWGro}{\text{FHWC}_{\WGroFac}}  % fhwc-wage-growth
+\providecommand{\eFunc}{\mathrm{e}}  % firm-value-function
 \providecommand{\FrischElas}{\eta}  % frisch-elasticity
 \providecommand{\GIChFix}{\text{GIC}_{\WGroFachFix}}  % gic-h-fixed
 \providecommand{\GICWGro}{\text{GIC}_{\WGroFac}}  % gic-wage-growth
@@ -84,6 +94,8 @@
 \providecommand{\rfree}{\mathsf{r}}  % interest-rate
 \providecommand{\rfreeEff}{\mathring{\mathsf{r}}}  % interest-rate-survival
 \providecommand{\InvEPermShkInv}{{\PowMean_{-1}[\permShk]}}  % inv-e-perm-shk-inv
+\providecommand{\iNrm}{i}  % investment
+\providecommand{\invSpendNet}{\xi}  % investment-spending-after-tax
 \providecommand{\itcRte}{\chi}  % investment-tax-credit
 \providecommand{\jobFindPrb}{\mathrm{find}}  % job-find-probability
 \providecommand{\kNrmNxt}{k\Nxt}  % kapital-next
@@ -106,6 +118,7 @@
 \providecommand{\taxLump}{\mathsf{t}}  % lump-sum-tax-per-capita
 \providecommand{\TaxLev}{\TaxLvl}  % lump-sum-tax-retired-name
 \providecommand{\TaxLvl}{T}  % lump-sum-tax-retired-name-lvl
+\providecommand{\qMrg}{q}  % marginal-q
 \providecommand{\matchEff}{\mathrm{eff}}  % matching-efficiency
 \providecommand{\matchElas}{\varpi}  % matching-elasticity
 \providecommand{\MPC}{\kappa}  % mpc
@@ -113,6 +126,8 @@
 \providecommand{\MPCmax}{\overline{\kappa}}  % mpc-max
 \providecommand{\MPCmin}{\underline{\kappa}}  % mpc-min
 \providecommand{\PIHMPC}{\varkappa}  % mpc-pih
+\providecommand{\netInvFunc}{\pmb{\iota}}  % net-investment-function
+\providecommand{\netInvRte}{\iota}  % net-investment-rate
 \providecommand{\netWorth}{\mathsf{n}}  % net-worth
 \providecommand{\NetWorth}{\mathsf{N}}  % net-worth-aggregate
 \providecommand{\YNrm}{Y}  % output
@@ -158,6 +173,7 @@
 \providecommand{\RBoro}{\bar{\Rfree}}  % return-borrowing
 \providecommand{\Rfree}{\mathsf{R}}  % return-factor
 \providecommand{\RNrmByG}{\mathcal{R}}  % return-growth-ratio
+\providecommand{\revNet}{\pi}  % revenue-after-tax
 \providecommand{\RiskPrem}{{\pi^{*}}}  % risk-premium-pratt
 \providecommand{\SLvl}{\boldsymbol{S}}  % saving-aggregate
 \providecommand{\savRte}{\mathsf{s}}  % saving-rate
@@ -168,6 +184,7 @@
 \providecommand{\sdf}{\text{ð}}  % stochastic-discount-rate
 \providecommand{\LivPrb}{\mathcal{L}}  % survival-prob
 \providecommand{\mTrgNrm}{\hat{m}}  % target
+\providecommand{\taxCombFac}{\mathcal{T}}  % tax-combined-factor
 \providecommand{\taxFree}{\cancel{\taxRte}}  % tax-free-share
 \providecommand{\taxRte}{\tau}  % tax-rate
 \providecommand{\thorn}{\text{þ}}  % thorn-glyph
