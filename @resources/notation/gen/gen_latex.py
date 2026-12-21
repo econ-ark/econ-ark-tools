@@ -18,9 +18,15 @@ import _common as C  # noqa: E402
 ARTIFACT = "econark-notation.sty"
 
 # Commands an expansion may use that need a package of their own (amsmath and
-# amssymb are assumed loaded). The file requires a package only when a row uses
-# its command, so a registry without one generates byte-identical output.
-PACKAGES = {"\\cancel": "cancel"}  # \taxFree = \cancel{\taxRte} (v15.5.0)
+# amssymb are assumed loaded), with the line that loads it. The file loads a
+# package only when a row uses its command, so a registry without one generates
+# byte-identical output.
+PACKAGES = {
+    "\\cancel": "\\RequirePackage{cancel}",  # \taxFree = \cancel{\taxRte} (v15.5.0)
+    # \kapPriceNet = \mathscr{P} (v15.9.0); loaded as econark-shortcuts.sty loads it,
+    # only where \mathscr is undefined, so a class's own \mathscr is not disturbed
+    "\\mathscr": "\\@ifundefined{mathscr}{\\RequirePackage[mathscr]{eucal}}{}",
+}
 
 
 def render(doc):
@@ -34,9 +40,9 @@ def render(doc):
         "",
     ]
     expansions = [e["latex"]["expansion"] for _, e in C.macro_symbols(doc)]
-    needed = sorted({pkg for cmd, pkg in PACKAGES.items() if any(cmd in x for x in expansions)})
+    needed = [load for cmd, load in PACKAGES.items() if any(cmd in x for x in expansions)]
     if needed:
-        lines += [f"\\RequirePackage{{{pkg}}}" for pkg in needed] + [""]
+        lines += needed + [""]
     for key, entry in C.macro_symbols(doc):
         macro = entry["latex"]["macro"]
         expansion = entry["latex"]["expansion"]

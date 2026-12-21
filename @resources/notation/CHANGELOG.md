@@ -3,6 +3,41 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.9.0 — 2026-12-21
+
+MINOR: the q chapter's objects, for the book's investment chapters; no existing macro prints differently.
+- **Eleven new names**, each scoped to the book's investment chapters (qModel, HallJorgenson, iAndCashFlow,
+  InvestmentNotes, DynanImperfCapMkts, and the supplemental EntrepreneurPF and qRamsey) with their handouts and
+  questions. Each prints what the chapter prints now:
+  - marginal q `\qMrg` = q and Tobin's average Q `\QAvg` = Q (the owner's names);
+  - the price of capital goods `\kapPrice` = 𝖯, and that price after the investment tax credit `\kapPriceNet` = 𝒫
+    (the registry's first `\mathscr`);
+  - after-tax revenues `\revNet` = π, and after-tax spending on investment `\invSpendNet` = ξ;
+  - the combined tax factor `\taxCombFac` = 𝒯, (1 − χ)/(1 − τ), whose inverse is written out;
+  - the adjustment-cost parameter `\AdjCostPar` = ω (the owner's name, as he typed it);
+  - the net investment rate `\netInvRte` = ι, and as a function of q `\netInvFunc` = bold ι (`\pmb`, as `\MPCFunc`);
+  - Hall and Jorgenson's depreciation deductions `\deprAllow` = z, scoped to HallJorgenson and qModel only, since
+    EntrepreneurPF writes z for k_{t+1}/ℸ.
+- **Five rows for macros econark-shortcuts.sty already defines,** which print the same: the firm's value function
+  `\eFunc` = upright e, adjustment costs `\jNrm` = j and their function `\jFunc` = upright j (scoped to the
+  investment chapters), the depreciation factor `\DeprFac` = ℸ and investment `\iNrm` = i (both unscoped; Romer86
+  also writes `\iNrm` for investment).
+- **Letters these rows share with unscoped rows,** which keep the letter wherever the two meet (letter-locality):
+  q (`\qHi`, `\qLo`), ξ (`\tranShkAll`), ω (`\weight`), upright e (`\EmpLbl`), z (`\leisure`) and j (the employment
+  state). π is inflation by convention, so `\revNet` holds only where no inflation is written, as `\RiskPrem` does.
+  At the book's main f2c9e74 no investment chapter writes any of the others.
+- **`\Steady` (a bar) now covers the investment chapters too.** None of them writes a bar or an overline for
+  anything else; their check (ǩ, q̌) came with the 2021 handout, not from the registry.
+- **The course's own names go into the rows' aliases** as retired: `\q`, `\kPrice`, `\kPriceAfterITC`, `\rev`, `\xpend`,
+  `\TaxComb`, `\TaxCombInv`, `\adjPar`, `\vFirm`, `\adj`. None of them is defined in a shared file; the book's
+  `notation/course-local-math.yml` keeps them until their last use goes.
+- **`econark-notation.sty` loads `eucal` for `\mathscr`** (`gen/gen_latex.py`), only where `\mathscr` is undefined, as
+  econark-shortcuts.sty does, so a document that loads the registry alone compiles.
+- The owner, in the cc_course-choice session, typed 2026-12-21 17:13:22 EST: "you should make proposals for what the
+  names in the registry should be", and 17:53:53 EST: "I prefer '\qMrg' and '\QAvg' ; - \PtyAgg; Steady: follow the
+  registry [...] ; \AdjCostPar; always always always take labels from the registry when possible" (both checked here
+  with claude-relay-check). The other names are cc_course-choice's proposals, which he saw then and did not change.
+
 ## v15.8.0 — 2026-12-17
 
 MINOR: two new rows for the book's chapter Uncertainty, Risk Aversion, and Prudence; no existing macro prints
