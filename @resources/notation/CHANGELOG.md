@@ -3,6 +3,31 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.10.0 — 2026-12-21
+
+MINOR: names for five letters the book's chapters write raw; no existing macro prints differently.
+- **Four new names, each scoped to the chapter that writes the object,** and each printing what the chapter prints
+  now:
+  - the bubble in an asset's price, `\Bubble` = B (Bubbles, with its notebook): P_t = P\*_t + B_t,
+    𝔼_t[B_{t+1}] = R B_t;
+  - the accelerator, `\accel` = v (InvestmentNotes): I_t = v(C_t − C_{t−1}), Clark's and Samuelson's;
+  - the persistence of dividends, `\dvdndPrst` = τ (LucasAssetPrice): the AR(1) coefficient of log dividends;
+  - capital before depreciation, `\kapPreDepr` = z (the supplemental EntrepreneurPF): z_t ≡ k_{t+1}/ℸ = k_t + i_t.
+- **A row for a macro econark-shortcuts.sty already defines,** which prints the same: output, `\fNrm` = f, the value
+  of the production function f(k), scoped to the investment chapters beside `\jNrm`. The function `\fFunc` (upright
+  f) gets no row: the book writes it for the production function in twelve chapters, but for a density in
+  Aggregation and for a transform of utility in Habits and ConsAndLaborSupply.
+- **Letters these rows share with unscoped rows,** which keep the letter wherever the two meet (letter-locality):
+  B (`\labDisWgt`), v (`\vNrmE`, `\vTrgNrm`), τ (`\taxRte`) and z (`\leisure`). None of the four chapters writes
+  the other object (the book's registry-rules branch at 5795109 and qmodel-names branch at b65192d).
+- **`\deprAllow`'s scope now names `\kapPreDepr`** for EntrepreneurPF's z; what it covers is unchanged.
+- **EntrepreneurPF's m (the firm's money) gets no row:** it is market resources, `\mNrm`, with the same law of
+  motion, m_{t+1} = f_{t+1} + (m_t − i_t − j_t − c_t)R.
+- The owner, in the cc_course-choice session, typed 2026-12-21 21:28:13 EST: "incorporate the names" (checked here
+  with claude-relay-check), answering that session's table of the six objects and their proposed names; for z it
+  had offered `\kapPreDepr` or writing k/ℸ out, and read his answer as the name. It rests on his words of 17:13:22
+  EST: "you should make proposals for what the names in the registry should be".
+
 ## v15.9.0 — 2026-12-21
 
 MINOR: the q chapter's objects, for the book's investment chapters; no existing macro prints differently.
