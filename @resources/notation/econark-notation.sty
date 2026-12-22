@@ -1,4 +1,4 @@
-% econark-notation.sty — AUTO-GENERATED from notation.yml v15.9.0. DO NOT EDIT.
+% econark-notation.sty — AUTO-GENERATED from notation.yml v15.10.0. DO NOT EDIT.
 % Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 % Uses \providecommand: defers to any macro already defined (e.g. by
 % econark-shortcuts.sty). Load alone/first for the registry's base dialect.
@@ -7,6 +7,7 @@
 \RequirePackage{cancel}
 \@ifundefined{mathscr}{\RequirePackage[mathscr]{eucal}}{}
 
+\providecommand{\accel}{v}  % accelerator
 \providecommand{\ADElas}{\varOmega}  % ad-elasticity
 \providecommand{\jNrm}{j}  % adjustment-cost
 \providecommand{\jFunc}{\mathrm{j}}  % adjustment-cost-function
@@ -26,8 +27,10 @@
 \providecommand{\BoroCnstArt}{\underline{a}_{\mathrm{Art}}}  % borrowing-limit-artificial
 \providecommand{\BoroCnstNat}{\underline{a}_{\mathrm{Nat}}}  % borrowing-limit-natural
 \providecommand{\kBroad}{\widehat{\kLvl}}  % broad-capital
+\providecommand{\Bubble}{B}  % bubble
 \providecommand{\kNrm}{k}  % capital
 \providecommand{\KNrm}{K}  % capital-aggregate
+\providecommand{\kapPreDepr}{z}  % capital-before-depreciation
 \providecommand{\kLvl}{\boldsymbol{k}}  % capital-level
 \providecommand{\kapPrice}{\mathsf{P}}  % capital-price
 \providecommand{\kapPriceNet}{\mathscr{P}}  % capital-price-after-itc
@@ -60,6 +63,7 @@
 \providecommand{\DiscFacMaxGICWGro}{\bar{\DiscFac}_{\GICWGro}}  % discount-factor-max-gic-wage-growth
 \providecommand{\DiscFacMaxRIC}{\bar{\DiscFac}_{\text{RIC}}}  % discount-factor-max-ric
 \providecommand{\DiscFacSprd}{\nabla}  % discount-factor-spread
+\providecommand{\dvdndPrst}{\tau}  % dividend-persistence
 \providecommand{\EPermShkInv}{\Ex[\permShk^{-1}]}  % e-perm-shk-inv
 \providecommand{\eprem}{\phi}  % equity-premium-log
 \providecommand{\Est}[1]{\hat{#1}}  % estimate
@@ -67,6 +71,7 @@
 \providecommand{\extElas}{\eta}  % externality-elasticity
 \providecommand{\FHWChFix}{\text{FHWC}_{\WGroFachFix}}  % fhwc-h-fixed
 \providecommand{\FHWCWGro}{\text{FHWC}_{\WGroFac}}  % fhwc-wage-growth
+\providecommand{\fNrm}{f}  % firm-output
 \providecommand{\eFunc}{\mathrm{e}}  % firm-value-function
 \providecommand{\FrischElas}{\eta}  % frisch-elasticity
 \providecommand{\GIChFix}{\text{GIC}_{\WGroFachFix}}  % gic-h-fixed

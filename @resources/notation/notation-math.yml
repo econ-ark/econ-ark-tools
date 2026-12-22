@@ -1,10 +1,11 @@
-# notation-math.yml — AUTO-GENERATED from notation.yml v15.9.0. DO NOT EDIT.
+# notation-math.yml — AUTO-GENERATED from notation.yml v15.10.0. DO NOT EDIT.
 # Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 # Consume via `extends: [<path>/notation-math.yml]` in your myst.yml.
 # Regenerate: python @resources/notation/gen/gen_myst.py
 version: 1
 project:
   math:
+    '\accel': 'v'
     '\ADElas': '\varOmega'
     '\jNrm': 'j'
     '\jFunc': '\mathrm{j}'
@@ -24,8 +25,10 @@ project:
     '\BoroCnstArt': '\underline{a}_{\mathrm{Art}}'
     '\BoroCnstNat': '\underline{a}_{\mathrm{Nat}}'
     '\kBroad': '\widehat{\kLvl}'
+    '\Bubble': 'B'
     '\kNrm': 'k'
     '\KNrm': 'K'
+    '\kapPreDepr': 'z'
     '\kLvl': '\boldsymbol{k}'
     '\kapPrice': '\mathsf{P}'
     '\kapPriceNet': '\mathscr{P}'
@@ -58,6 +61,7 @@ project:
     '\DiscFacMaxGICWGro': '\bar{\DiscFac}_{\GICWGro}'
     '\DiscFacMaxRIC': '\bar{\DiscFac}_{\text{RIC}}'
     '\DiscFacSprd': '\nabla'
+    '\dvdndPrst': '\tau'
     '\EPermShkInv': '\Ex[\permShk^{-1}]'
     '\eprem': '\phi'
     '\Est': '\hat{#1}'
@@ -65,6 +69,7 @@ project:
     '\extElas': '\eta'
     '\FHWChFix': '\text{FHWC}_{\WGroFachFix}'
     '\FHWCWGro': '\text{FHWC}_{\WGroFac}'
+    '\fNrm': 'f'
     '\eFunc': '\mathrm{e}'
     '\FrischElas': '\eta'
     '\GIChFix': '\text{GIC}_{\WGroFachFix}'
