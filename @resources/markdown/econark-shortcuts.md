@@ -605,6 +605,7 @@
 \newcommand{\deprAllow}{z}
 \newcommand{\dvdnd}{d}
 \newcommand{\dvdndPrst}{\tau}
+\newcommand{\edvdnd}{\grave{\dvdnd}}
 \newcommand{\qHi}{q_{\infty}}
 \newcommand{\hNrmOpt}{\bar{h}}
 \newcommand{\hNrmPes}{\underline{h}}

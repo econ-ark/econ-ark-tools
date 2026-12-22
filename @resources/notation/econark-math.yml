@@ -608,6 +608,7 @@ project:
     '\deprAllow': 'z'
     '\dvdnd': 'd'
     '\dvdndPrst': '\tau'
+    '\edvdnd': '\grave{\dvdnd}'
     '\qHi': 'q_{\infty}'
     '\hNrmOpt': '\bar{h}'
     '\hNrmPes': '\underline{h}'

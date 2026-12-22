@@ -63,6 +63,7 @@ project:
     '\DiscFacSprd': '\nabla'
     '\dvdnd': 'd'
     '\dvdndPrst': '\tau'
+    '\edvdnd': '\grave{\dvdnd}'
     '\EPermShkInv': '\Ex[\permShk^{-1}]'
     '\eprem': '\phi'
     '\Est': '\hat{#1}'

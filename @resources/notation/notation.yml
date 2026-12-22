@@ -23,7 +23,8 @@
 meta:
   version: 15.11.0      # SemVer: MAJOR = change to an existing rendering/meaning;
   updated: 2026-12-22   #         MINOR = additions; PATCH = gloss/typo fixes
-                        # 15.11.0: dividends \dvdnd = d, scoped to LucasAssetPrice and Bubbles (owner, 2026-12-22)
+                        # 15.11.0: dividends \dvdnd = d, scoped to LucasAssetPrice and Bubbles, and the
+                        #        expectation of their power 1 − ϱ, \edvdnd = d̀ (LucasAssetPrice) (owner, 2026-12-22)
                         # 15.10.0: names for five letters the book's chapters write raw: the bubble \Bubble = B
                         #        (Bubbles), the accelerator \accel = v (InvestmentNotes), the persistence of
                         #        dividends \dvdndPrst = τ (LucasAssetPrice), capital before depreciation
@@ -1765,6 +1766,15 @@ symbols:
     scope: "the book's asset-pricing chapters that write dividends, LucasAssetPrice and Bubbles, with their notebooks and the questions on them; an upper-case D is government debt (\\Debt), unscoped, which rule A would read as d's aggregate, so no document writes both (as \\Debt's row records). The d of a derivative stays raw (rule D)"
     conflicts_checked: "New in v15.11.0: a row for the course's \\dvdnd, defined as d in the book's notation/course-local-math.yml and as {d} in texmf-local's handoutShortcuts.sty and econtexShortcuts.sty; TeX prints the two the same, in subscripts, powers and under an accent (pdflatex box sizes, 2026-12-22), since it reduces a group of one plain character to the character. Italic d is in no other row (checked 2026-12-22 at c79c6f13): death's 𝖽 (\\diePrb) is sans serif, and econark-shortcuts.sty's \\dNrm prints the same d with no meaning. Neither chapter writes \\Debt. Uses at the book's main 9a76e1c: LucasAssetPrice 65 lines and its notebook 2, Bubbles 30; in the questions (ab7f890), LucasAPM-CRRAUtility and LucasAPM-DivsAndPrices. The course's \\Dvdnd (bold D, dividends' level, 6 uses in the questions, none in the book) gets no row here."
     ruling: {date: 2026-12-22, source: "owner, in the cc_course-choice session (on ccarroll), typed 2026-12-22 12:09:25 EST and checked here with claude-relay-check: 'give \\dvdnd a row in the registry.', answering that session's recommendation of 11:58:51 EST: 'give it a row now, scoped to the asset-pricing chapters, because [raw-letters] adds `\\dvdndPrst`, which is named after it.' The name is the course's. Relayed by cc_course-choice in its mail 20261222-121345-ccarroll-c0df.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17); every object written with its macro (rule D)"}
+
+  dividend-power-expectation:
+    gloss: "the expectation of a future dividend raised to the power 1 − ϱ, d̀ ≡ 𝔼_t[d_{t+n}^{1−ϱ}] (\\dvdnd, \\CRRA), a constant when dividends are IID: with CRRA utility the Lucas tree's price then satisfies d_t^ϱ/P_t = ϑ/d̀ (\\discRte). The grave accent is part of the symbol. A number, so italic (rule C)"
+    define: "d̀ ≡ 𝔼_t[d_{t+n}^{1−ϱ}]"
+    latex: {macro: '\edvdnd', expansion: '\grave{\dvdnd}'}
+    unicode: 'd̀'
+    scope: "the book's LucasAssetPrice, with its notebook and the questions on it; the registry's only grave accent (accent-locality)"
+    conflicts_checked: "New in v15.11.0: a row for the course's \\edvdnd, defined as \\grave{\\dvdnd} in the book's notation/course-local-math.yml and in texmf-local's handoutShortcuts.sty and econtexShortcuts.sty, which print the same (pdflatex box sizes, 2026-12-22). No other row draws a grave accent (checked 2026-12-22 at c79c6f13). Uses at the book's main 9a76e1c: LucasAssetPrice 13 lines; in the questions (ab7f890), LucasAPM-CRRAUtility."
+    ruling: {date: 2026-12-22, source: "owner, in the cc_course-choice session (on ccarroll), typed 2026-12-22 12:09:25 EST and checked here with claude-relay-check: 'give \\dvdnd a row in the registry.'; this row goes with it, as the course defines \\edvdnd from \\dvdnd, and he was not asked about it by name, so it is a commit of its own that he can strike. The name is the course's. Relayed by cc_course-choice in its mail 20261222-121345-ccarroll-c0df.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17); every object written with its macro (rule D)"}
 
   dividend-persistence:
     gloss: "the persistence of dividends: the coefficient of the AR(1) that log dividends follow in the Lucas tree model, x_{t+1} = τ x_t + ε_{t+1} with x = log d; τ = 0 is IID dividends and τ = 1 the random walk. A number, so italic (rule C)"
