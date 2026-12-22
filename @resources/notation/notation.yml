@@ -21,8 +21,10 @@
 #     ruling:  {date, source, rationale}
 
 meta:
-  version: 15.10.0      # SemVer: MAJOR = change to an existing rendering/meaning;
-  updated: 2026-12-21   #         MINOR = additions; PATCH = gloss/typo fixes
+  version: 15.11.0      # SemVer: MAJOR = change to an existing rendering/meaning;
+  updated: 2026-12-22   #         MINOR = additions; PATCH = gloss/typo fixes
+                        # 15.11.0: dividends \dvdnd = d, scoped to LucasAssetPrice and Bubbles, and the
+                        #        expectation of their power 1 − ϱ, \edvdnd = d̀ (LucasAssetPrice) (owner, 2026-12-22)
                         # 15.10.0: names for five letters the book's chapters write raw: the bubble \Bubble = B
                         #        (Bubbles), the accelerator \accel = v (InvestmentNotes), the persistence of
                         #        dividends \dvdndPrst = τ (LucasAssetPrice), capital before depreciation
@@ -1757,13 +1759,30 @@ symbols:
     conflicts_checked: "New in v15.10.0. Italic B is otherwise only \\labDisWgt (checked 2026-12-21 at 2f0f5f56); econark-shortcuts.sty's \\BNrm prints the same B with no meaning. Bubbles writes neither, and writes B only for the bubble, raw, on 21 lines of its page and 5 of its notebook (the book's registry-rules branch at 5795109). The book's other raw B's are other objects on other pages, such as bank balances in the supplemental CARAModelWithYRisk. No macro \\Bubble is defined in econark-shortcuts.sty, this registry, or texmf-local's handoutShortcuts.sty and econtexShortcuts.sty."
     ruling: {date: 2026-12-21, source: "owner, in the cc_course-choice session (on ccarroll), typed 2026-12-21 21:28:13 EST and checked here with claude-relay-check: 'incorporate the names', answering that session's table of names for six objects the book's chapters write raw (Bubbles' B, InvestmentNotes' v, LucasAssetPrice's τ, and EntrepreneurPF's m, f and z), which proposed this name; resting on his words of 17:13:22 EST (also checked): 'you should make proposals for what the names in the registry should be.  2. Symbols that are written raw should be converted to macros'. Relayed by cc_course-choice in its mail 20261221-213352-ccarroll-e6e4.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17); every object written with its macro (rule D)"}
 
+  dividend:
+    gloss: "dividends: what one share of an asset pays its holder in a period, a number (italic, rule C). An asset's fundamental price is the present discounted value of its dividends, P*_t = 𝔼_t[Σ_{s>t} R^{t−s} d_s] (\\Rfree); in the Lucas tree model they are the tree's fruit, which in equilibrium is consumption. The persistence of their log is τ (\\dvdndPrst)"
+    latex: {macro: '\dvdnd', expansion: 'd'}
+    unicode: 'd'
+    scope: "the book's asset-pricing chapters that write dividends, LucasAssetPrice and Bubbles, with their notebooks and the questions on them; an upper-case D is government debt (\\Debt), unscoped, which rule A would read as d's aggregate, so no document writes both (as \\Debt's row records). The d of a derivative stays raw (rule D)"
+    conflicts_checked: "New in v15.11.0: a row for the course's \\dvdnd, defined as d in the book's notation/course-local-math.yml and as {d} in texmf-local's handoutShortcuts.sty and econtexShortcuts.sty; TeX prints the two the same, in subscripts, powers and under an accent (pdflatex box sizes, 2026-12-22), since it reduces a group of one plain character to the character. Italic d is in no other row (checked 2026-12-22 at c79c6f13): death's 𝖽 (\\diePrb) is sans serif, and econark-shortcuts.sty's \\dNrm prints the same d with no meaning. Neither chapter writes \\Debt. Uses at the book's main 9a76e1c: LucasAssetPrice 65 lines and its notebook 2, Bubbles 30; in the questions (ab7f890), LucasAPM-CRRAUtility and LucasAPM-DivsAndPrices. The course's \\Dvdnd (bold D, dividends' level, 6 uses in the questions, none in the book) gets no row here."
+    ruling: {date: 2026-12-22, source: "owner, in the cc_course-choice session (on ccarroll), typed 2026-12-22 12:09:25 EST and checked here with claude-relay-check: 'give \\dvdnd a row in the registry.', answering that session's recommendation of 11:58:51 EST: 'give it a row now, scoped to the asset-pricing chapters, because [raw-letters] adds `\\dvdndPrst`, which is named after it.' The name is the course's. Relayed by cc_course-choice in its mail 20261222-121345-ccarroll-c0df.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17); every object written with its macro (rule D)"}
+
+  dividend-power-expectation:
+    gloss: "the expectation of a future dividend raised to the power 1 − ϱ, d̀ ≡ 𝔼_t[d_{t+n}^{1−ϱ}] (\\dvdnd, \\CRRA), a constant when dividends are IID: with CRRA utility the Lucas tree's price then satisfies d_t^ϱ/P_t = ϑ/d̀ (\\discRte). The grave accent is part of the symbol. A number, so italic (rule C)"
+    define: "d̀ ≡ 𝔼_t[d_{t+n}^{1−ϱ}]"
+    latex: {macro: '\edvdnd', expansion: '\grave{\dvdnd}'}
+    unicode: 'd̀'
+    scope: "the book's LucasAssetPrice, with its notebook and the questions on it; the registry's only grave accent (accent-locality)"
+    conflicts_checked: "New in v15.11.0: a row for the course's \\edvdnd, defined as \\grave{\\dvdnd} in the book's notation/course-local-math.yml and in texmf-local's handoutShortcuts.sty and econtexShortcuts.sty, which print the same (pdflatex box sizes, 2026-12-22). No other row draws a grave accent (checked 2026-12-22 at c79c6f13). Uses at the book's main 9a76e1c: LucasAssetPrice 13 lines; in the questions (ab7f890), LucasAPM-CRRAUtility."
+    ruling: {date: 2026-12-22, source: "owner, in the cc_course-choice session (on ccarroll), typed 2026-12-22 12:09:25 EST and checked here with claude-relay-check: 'give \\dvdnd a row in the registry.'; this row goes with it, as the course defines \\edvdnd from \\dvdnd, and he was not asked about it by name, so it is a commit of its own that he can strike. The name is the course's. Relayed by cc_course-choice in its mail 20261222-121345-ccarroll-c0df.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17); every object written with its macro (rule D)"}
+
   dividend-persistence:
     gloss: "the persistence of dividends: the coefficient of the AR(1) that log dividends follow in the Lucas tree model, x_{t+1} = τ x_t + ε_{t+1} with x = log d; τ = 0 is IID dividends and τ = 1 the random walk. A number, so italic (rule C)"
     define: "log d_{t+1} = τ log d_t + ε_{t+1}"
     latex: {macro: '\dvdndPrst', expansion: '\tau'}
     unicode: 'τ'
     scope: "the book's LucasAssetPrice, with its notebook and the questions on it; τ is otherwise the tax rate (\\taxRte), unscoped, which keeps τ wherever the two meet (letter-locality)"
-    conflicts_checked: "New in v15.10.0. τ is otherwise only \\taxRte, which also prints inside \\taxFree (checked 2026-12-21 at 2f0f5f56); LucasAssetPrice writes no tax rate, and writes τ only for this, on 9 lines (the book's qmodel-names branch at b65192d). The name joins the course's \\dvdnd (d; the book's notation/course-local-math.yml, in no shared file) to prst for persistent, as in econark-shortcuts.sty's \\prstShk. No macro \\dvdndPrst is defined in econark-shortcuts.sty, this registry, or texmf-local's handoutShortcuts.sty and econtexShortcuts.sty."
+    conflicts_checked: "New in v15.10.0. τ is otherwise only \\taxRte, which also prints inside \\taxFree (checked 2026-12-21 at 2f0f5f56); LucasAssetPrice writes no tax rate, and writes τ only for this, on 9 lines (the book's qmodel-names branch at b65192d). The name joins the course's \\dvdnd (d; the book's notation/course-local-math.yml, and a row of its own from v15.11.0) to prst for persistent, as in econark-shortcuts.sty's \\prstShk. No macro \\dvdndPrst is defined in econark-shortcuts.sty, this registry, or texmf-local's handoutShortcuts.sty and econtexShortcuts.sty."
     ruling: {date: 2026-12-21, source: "owner, in the cc_course-choice session (on ccarroll), typed 2026-12-21 21:28:13 EST and checked here with claude-relay-check: 'incorporate the names', answering that session's table of names for six objects the book's chapters write raw (Bubbles' B, InvestmentNotes' v, LucasAssetPrice's τ, and EntrepreneurPF's m, f and z), which proposed this name; resting on his words of 17:13:22 EST (also checked): 'you should make proposals for what the names in the registry should be.  2. Symbols that are written raw should be converted to macros'. Relayed by cc_course-choice in its mail 20261221-213352-ccarroll-e6e4.", rationale: "one definition for every document (the local-definitions rule, 2026-11-17); every object written with its macro (rule D)"}
 
   investment-tax-credit:

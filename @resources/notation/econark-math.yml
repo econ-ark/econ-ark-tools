@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.10.0. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.11.0. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -606,7 +606,9 @@ project:
     '\cNrmNxt': 'c\Nxt'
     '\cNrmNow': 'c\Now'
     '\deprAllow': 'z'
+    '\dvdnd': 'd'
     '\dvdndPrst': '\tau'
+    '\edvdnd': '\grave{\dvdnd}'
     '\qHi': 'q_{\infty}'
     '\hNrmOpt': '\bar{h}'
     '\hNrmPes': '\underline{h}'
