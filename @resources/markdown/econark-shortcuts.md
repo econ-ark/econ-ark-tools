@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.10.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.11.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -603,6 +603,7 @@
 \newcommand{\cNrmNxt}{c\Nxt}
 \newcommand{\cNrmNow}{c\Now}
 \newcommand{\deprAllow}{z}
+\newcommand{\dvdnd}{d}
 \newcommand{\dvdndPrst}{\tau}
 \newcommand{\qHi}{q_{\infty}}
 \newcommand{\hNrmOpt}{\bar{h}}

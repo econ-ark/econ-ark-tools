@@ -3,6 +3,18 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.11.0 — 2026-12-22
+
+MINOR: a row for dividends; nothing prints differently.
+- **Dividends are `\dvdnd` = d** (new row dividend), the course's macro, scoped to the book's asset-pricing chapters that
+  write them, LucasAssetPrice and Bubbles, with their notebooks and the questions on them. `\dvdndPrst` (v15.10.0) is
+  named after it. Italic d is in no other row; `\Debt`'s D, which rule A would read as d's aggregate, is written in
+  neither chapter. texmf-local's `{d}` prints the same as d.
+- `\dvdndPrst`'s conflicts note now says `\dvdnd` has a row.
+- The owner, in the cc_course-choice session, typed 2026-12-22 12:09:25 EST: "give \dvdnd a row in the registry."
+  (checked here with claude-relay-check), answering that session's recommendation to give it a row scoped to the
+  asset-pricing chapters.
+
 ## v15.10.0 — 2026-12-21
 
 MINOR: names for five letters the book's chapters write raw; no existing macro prints differently.
