@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.11.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.12.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -602,7 +602,9 @@
 \newcommand{\qLo}{q_{0}}
 \newcommand{\cNrmNxt}{c\Nxt}
 \newcommand{\cNrmNow}{c\Now}
+\newcommand{\pdf}{\mathrm{f}}
 \newcommand{\deprAllow}{z}
+\newcommand{\cdf}{\mathrm{F}}
 \newcommand{\dvdnd}{d}
 \newcommand{\dvdndPrst}{\tau}
 \newcommand{\edvdnd}{\grave{\dvdnd}}
@@ -620,6 +622,8 @@
 \newcommand{\Now}{_{\prdt}}
 \newcommand{\permShkNxt}{\psi\Nxt}
 \newcommand{\PrecPrem}{{\mu^{*}}}
+\newcommand{\prodFunc}{\mathrm{f}}
+\newcommand{\ProdFunc}{\mathrm{F}}
 \newcommand{\mBalLvl}{\check{m}}
 \newcommand{\mNrmEx}{\ddot{m}}
 \newcommand{\mNrmMin}{\underline{m}}
@@ -629,6 +633,7 @@
 \newcommand{\RiskPrem}{{\pi^{*}}}
 \newcommand{\taxCombFac}{\mathcal{T}}
 \newcommand{\tranShkNxt}{\tranShkAll\Nxt}
+\newcommand{\uFuncOuter}{\mathrm{f}}
 \newcommand{\wbar}{o}
 \newcommand{\wbarNxt}{\wbar\Nxt}
 \newcommand{\wbarNow}{\wbar\Now}

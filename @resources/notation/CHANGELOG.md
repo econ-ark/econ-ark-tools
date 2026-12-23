@@ -3,6 +3,27 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.12.0 — 2026-12-22
+
+MINOR: one name for each object the upright f and F stand for; nothing prints differently.
+- **The production functions, unscoped:** `\prodFunc` = f, a production function of one input (the growth chapters'
+  intensive form, f(k) = F(k, 1), and the investment chapters' firm), and `\ProdFunc` = F, the aggregate production
+  function F(K, L). texmf-local's two shortcut files already define both, with braces, which TeX prints the same.
+- **Scoped, each to the pages that write it:** a density `\pdf` = f (Aggregation) and its distribution function
+  `\cdf` = F (Aggregation, Equiprobable and Equiprobable-Returns), and the outer utility function `\uFuncOuter` = f
+  (Habits and ConsAndLaborSupply). The unscoped production functions keep the letter where they meet (letter-locality);
+  none of these pages writes one.
+- **`\fFunc` and `\FFunc` stay in econark-shortcuts.sty** as the plain letters, with no row. The book writes them today
+  for all five objects.
+- **The papers' glyph for a distribution function differs:** econark-shortcuts.sty's `\CDF` and `\FDist` print a
+  calligraphic ℱ, which BufferStockTheory and SolvingMicroDSOPs write; `\cdf`'s row records it. econark-shortcuts.sty's
+  `\fDist` is a density printing the same upright f as `\pdf`.
+- `\revNet`'s and `\fNrm`'s glosses now cite `\prodFunc` for the production function, and `\fNrm`'s conflicts note
+  says this release names each object.
+- The owner, in the cc_course-choice session, typed 2026-12-22 12:53:01 EST: "Use \pdf and \cdf rather than \pdfFunc and
+  \cdfFunc; implement the other names" (checked here with claude-relay-check), answering that session's proposal of
+  `\prodFunc`, `\ProdFunc`, `\pdfFunc`, `\cdfFunc` and `\uFuncOuter`, each printing the letter it prints today.
+
 ## v15.11.0 — 2026-12-22
 
 MINOR: rows for dividends and the expectation of their power; nothing prints differently.

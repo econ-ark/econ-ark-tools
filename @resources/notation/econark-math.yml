@@ -1,4 +1,4 @@
-# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.11.0. DO NOT EDIT.
+# econark-math.yml — AUTO-GENERATED from econark-shortcuts.sty and notation.yml v15.12.0. DO NOT EDIT.
 # Every shared macro, KaTeX-safe. Consume via `extends: [<path>/econark-math.yml]` in myst.yml.
 # Regenerate: python @resources/notation/gen/gen_shortcuts.py
 version: 1
@@ -605,7 +605,9 @@ project:
     '\qLo': 'q_{0}'
     '\cNrmNxt': 'c\Nxt'
     '\cNrmNow': 'c\Now'
+    '\pdf': '\mathrm{f}'
     '\deprAllow': 'z'
+    '\cdf': '\mathrm{F}'
     '\dvdnd': 'd'
     '\dvdndPrst': '\tau'
     '\edvdnd': '\grave{\dvdnd}'
@@ -623,6 +625,8 @@ project:
     '\Now': '_{\prdt}'
     '\permShkNxt': '\psi\Nxt'
     '\PrecPrem': '{\mu^{*}}'
+    '\prodFunc': '\mathrm{f}'
+    '\ProdFunc': '\mathrm{F}'
     '\mBalLvl': '\check{m}'
     '\mNrmEx': '\ddot{m}'
     '\mNrmMin': '\underline{m}'
@@ -632,6 +636,7 @@ project:
     '\RiskPrem': '{\pi^{*}}'
     '\taxCombFac': '\mathcal{T}'
     '\tranShkNxt': '\tranShkAll\Nxt'
+    '\uFuncOuter': '\mathrm{f}'
     '\wbar': 'o'
     '\wbarNxt': '\wbar\Nxt'
     '\wbarNow': '\wbar\Now'
