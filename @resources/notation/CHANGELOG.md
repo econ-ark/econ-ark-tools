@@ -3,6 +3,21 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.13.0 — 2026-12-23
+
+MINOR: `\cdf` and `\pdf` reach the papers; no macro's expansion changes.
+- **`\cdf`'s scope adds BufferStockTheory and SolvingMicroDSOPs,** which write the distribution function today as the
+  shortcuts' `\CDF` and `\FDist`, a calligraphic ℱ. Moving to `\cdf` changes their print to an upright F, the capital of
+  `\pdf`'s f. Neither paper writes a production function, which keeps F where the two meet.
+- **`\pdf`'s scope adds BufferStockTheory,** whose densities (Harmenberg's permanent-income-weighted density among them) are
+  written today as a raw italic f and move to `\pdf`, an upright f.
+- **Retired aliases:** econark-shortcuts.sty's `\CDF` and `\FDist` (of `\cdf`) and `\fDist` (of `\pdf`) stay defined with
+  their prints unchanged, so an older copy prints as it did; a comment on each points to the registry's name.
+- The owner, in this repo's session, typed 2026-12-22 19:49:25 EST: "I want CDF and PDF to be recognizable as capital and
+  lower case versions of each other.  Does your proposal honor that preference."; 19:55:16 EST: "Yes, BufferStockTheory
+  and SolvingMicroDSOPs should switch too -- they should respect the Registry"; and on 2026-12-23 at 08:55:41 EST chose
+  "Keep, mark retired" for the old names and "Yes, switch to \pdf" for BufferStockTheory's densities.
+
 ## v15.12.0 — 2026-12-22
 
 MINOR: one name for each object the upright f and F stand for; nothing prints differently.
