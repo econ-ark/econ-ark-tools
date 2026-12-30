@@ -3,6 +3,27 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.14.0 — 2026-12-29
+
+MINOR: descriptions, and rows for 38 shortcuts; nothing prints differently.
+- **Five new fields** (README §schema): `description`, `also_called`, `others_write`, `not_to_confuse` and `example`,
+  so that a reader can tell each object in a paper that writes other letters. 215 rows gain them, and 86 of those also a
+  `define`, where the row had none. Examples are quoted only from public sources: the book (162), TractableBufferStock
+  (7), econ-ark/method-of-moderation (4) and econ-ark/BufferStockTheory (42). NOTATION.md shows the new fields.
+- **38 rows for macros of econark-shortcuts.sty that had none,** each printing what the shortcut prints (tests/
+  check_shortcuts_agree.py): aggregate and individual levels (`\ALvl`, `\ANrm`, `\BLvl`, `\HLvl`, `\KLvl`, `\OLvl`,
+  `\aLvl`, `\bLvl`, `\hLvl`, `\mLvl`, `\oLvl`, `\sLvl`, `\vLvl`, `\INrm`), functions in levels and bounds
+  (`\cFuncLvl`, `\vFuncLvl`, `\cFuncAbove`, `\cFuncBelow`, `\KFunc`), the MPC's limits (`\MPCmaxmax`, `\MPCminmin`),
+  realized and adjusted growth (`\PermGroFacRnd`, `\RNrmByGRnd`, `\PermGroFacAdj`), `\RPRte`, `\tranShkEmpMax`,
+  `\erate`, the portfolio returns (`\Rport`, `\rport`), logs (`\lcNrm`, `\lmNrm`, `\lPtyAgg`), `\uP` and `\uPP`, and
+  the operators and sets `\Mean`, `\TMap`, `\Nrml`, `\Reals`.
+- **Not in this release:** new fields for ten rows whose descriptions wait on choices the owner has not made
+  (wage-growth-shortfall, discount-factor-max-fhw, prudence-excess, permanent-shock, kapital-now, kapital-next, capital,
+  mpc-max, wage-aggregate, labor), and rows for the other 76 shortcuts proposed: words and links, the stage marks, macros
+  that print a formula, generic function letters, and macros whose meaning or name the owner has still to choose.
+- The owner, in this repo's session, chose on 2026-12-29 at 22:35:20 EST "One release" (fields on the rows, plus rows for
+  the new macros that are notation), "None of them" for the corrections to existing glosses, and "Yes, merge after CI".
+
 ## v15.13.0 — 2026-12-23
 
 MINOR: `\cdf` and `\pdf` reach the papers; no macro's expansion changes.

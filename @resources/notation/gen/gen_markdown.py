@@ -2,7 +2,7 @@
 """Generate NOTATION.md from notation.yml + terminology.yml.
 
 The human/agent-readable face of the registry: an at-a-glance symbol table plus
-a details section (define / aliases / dialects / conflicts / ruling per symbol),
+a details section (description / define / aliases / dialects / conflicts / ruling per symbol),
 then the terminology rules (banned / defined / conventions).  This is the file
 the consuming repos' AGENTS.md points sessions at.
 """
@@ -51,7 +51,7 @@ def render(notation, terminology):
     detail_keys = []
     for key, e in C.sorted_symbols(notation):
         if any(e.get(k) for k in ("define", "aliases", "dialects", "scope",
-                                  "conflicts_checked", "ruling")):
+                                  "conflicts_checked", "ruling", "description")):
             detail_keys.append((key, e))
     if detail_keys:
         out.append("## Definitions, dialects & rulings")
@@ -59,6 +59,18 @@ def render(notation, terminology):
         for key, e in detail_keys:
             out.append(f"### {key}")
             out.append("")
+            if e.get("description"):
+                out.append(f"- **description:** {cell(e['description'])}")
+            if e.get("also_called"):
+                out.append("- **also called:** " + "; ".join(cell(x) for x in e["also_called"]))
+            if e.get("others_write"):
+                out.append("- **others write:** " + ", ".join(code(x) for x in e["others_write"]))
+            for t in (e.get("not_to_confuse") or []):
+                who = t.get("key") or code(t.get("macro"))
+                out.append(f"- **not to confuse with** {cell(who)}: {cell(t.get('because'))}")
+            if e.get("example"):
+                x = e["example"]
+                out.append(f"- **example** ({cell(x.get('source'))}): {code(x.get('quote'))}")
             if e.get("define"):
                 out.append(f"- **define:** {cell(e['define'])}")
             if (e.get("latex") or {}).get("args"):

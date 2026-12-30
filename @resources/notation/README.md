@@ -163,8 +163,22 @@ symbols:
     dialects: {<key>: {expansion, home, note, status}}   # optional; DECLARED divergences
     conflicts_checked: "<what was verified against what>"  # optional
     scope:   "<the documents this meaning holds in>"  # optional; see below
+    description: "<how to recognize the object, in prose>"  # optional; this and the four below: see below
+    also_called: ["<other names for it, in words>"]
+    others_write: ["<letters other authors use for it>"]
+    not_to_confuse: [{key: <row>, because: "..."}, {macro: '\Xyz', because: "..."}]
+    example: {source: "<public repo>", quote: "<its words, exactly>"}
     ruling:  {date, source, rationale}
 ```
+
+**Descriptions** (v15.14.0) let a reader recognize an object in a paper that writes other letters for it. `description`
+says what the object is, in words, and how the sources use it, naming them where they differ. `also_called` lists other
+names for it, and `others_write` letters other authors use for it. `not_to_confuse` lists objects that could be mistaken
+for it and why: `key` is another row, `macro` a shortcut of econark-shortcuts.sty with no row. `example` quotes a
+source word for word, and only a public one (the book, TractableBufferStock, econ-ark/method-of-moderation,
+econ-ark/BufferStockTheory), since this repo is public. A `define` was added only to a row that had none. The
+first set was drafted on 2026-12-28 from the book's and the papers' own text, corrected by each source's session, and
+read against the papers' public releases before it went in.
 
 `plain` is the name to use in terminals, plain-text prose and code where `unicode` needs a
 combining underline (U+0332), which many terminals draw under the next cell: `κ_min` for κ̲,
