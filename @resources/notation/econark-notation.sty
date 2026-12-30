@@ -1,4 +1,4 @@
-% econark-notation.sty — AUTO-GENERATED from notation.yml v15.13.0. DO NOT EDIT.
+% econark-notation.sty — AUTO-GENERATED from notation.yml v15.14.0. DO NOT EDIT.
 % Source of truth: @resources/notation/notation.yml (edit there, regenerate).
 % Uses \providecommand: defers to any macro already defined (e.g. by
 % econark-shortcuts.sty). Load alone/first for the registry's base dialect.
@@ -14,15 +14,21 @@
 \providecommand{\AdjCostPar}{\omega}  % adjustment-cost-parameter
 \providecommand{\age}{\mathrm{s}}  % age
 \providecommand{\TranShkAgg}{\varTheta}  % aggregate-transitory-shock
+\providecommand{\ANrm}{A}  % assets-aggregate
+\providecommand{\ALvl}{\boldsymbol{A}}  % assets-aggregate-level
 \providecommand{\aNrmE}{a^{\EmpLbl}}  % assets-employed
+\providecommand{\aLvl}{\boldsymbol{a}}  % assets-level
 \providecommand{\aNrmNxt}{a\Nxt}  % assets-next
 \providecommand{\aNrmNow}{a\Now}  % assets-now
 \providecommand{\QAvg}{Q}  % average-q-tobin
 \providecommand{\bNrm}{b}  % bank-balances
+\providecommand{\BLvl}{\boldsymbol{B}}  % bank-balances-aggregate-level
 \providecommand{\bNrmE}{\bNrm^{\EmpLbl}}  % bank-balances-employed
+\providecommand{\bLvl}{\boldsymbol{b}}  % bank-balances-level
 \providecommand{\bNrmNxt}{\bNrm\Nxt}  % bank-balances-next
 \providecommand{\bNrmNow}{\bNrm\Now}  % bank-balances-now
 \providecommand{\bTrgNrm}{\hat{\bNrm}}  % bank-balances-target
+\providecommand{\TMap}{\mathbb{T}}  % bellman-operator
 \providecommand{\aMin}{\underline{a}}  % borrowing-limit
 \providecommand{\BoroCnstArt}{\underline{a}_{\mathrm{Art}}}  % borrowing-limit-artificial
 \providecommand{\BoroCnstNat}{\underline{a}_{\mathrm{Nat}}}  % borrowing-limit-natural
@@ -30,7 +36,9 @@
 \providecommand{\Bubble}{B}  % bubble
 \providecommand{\kNrm}{k}  % capital
 \providecommand{\KNrm}{K}  % capital-aggregate
+\providecommand{\KLvl}{\boldsymbol{K}}  % capital-aggregate-level
 \providecommand{\kapPreDepr}{z}  % capital-before-depreciation
+\providecommand{\KFunc}{\mathrm{K}}  % capital-demand-function
 \providecommand{\kLvl}{\boldsymbol{k}}  % capital-level
 \providecommand{\kapPrice}{\mathsf{P}}  % capital-price
 \providecommand{\kapPriceNet}{\mathscr{P}}  % capital-price-after-itc
@@ -43,6 +51,9 @@
 \providecommand{\cFunc}{\mathrm{c}}  % consumption-function
 \providecommand{\cCntn}{\mathrm{c}_{\succ}}  % consumption-function-end-of-period
 \providecommand{\CCntn}{\mathrm{C}_{\succ}}  % consumption-function-end-of-period-capital
+\providecommand{\cFuncLvl}{\boldsymbol{\mathrm{c}}}  % consumption-function-level
+\providecommand{\cFuncBelow}{\underline{\cFunc}}  % consumption-function-lower-bound
+\providecommand{\cFuncAbove}{\overline{\cFunc}}  % consumption-function-upper-bound
 \providecommand{\cGap}{\nabla}  % consumption-gap-unemployment
 \providecommand{\cLocusSlope}{\mathfrak{z}}  % consumption-locus-slope
 \providecommand{\cNrmNxt}{c\Nxt}  % consumption-next
@@ -69,6 +80,7 @@
 \providecommand{\dvdndPrst}{\tau}  % dividend-persistence
 \providecommand{\edvdnd}{\grave{\dvdnd}}  % dividend-power-expectation
 \providecommand{\EPermShkInv}{\Ex[\permShk^{-1}]}  % e-perm-shk-inv
+\providecommand{\erate}{{\cancel{\mho}}}  % employment-continuation-prob
 \providecommand{\eprem}{\phi}  % equity-premium-log
 \providecommand{\Est}[1]{\hat{#1}}  % estimate
 \providecommand{\Ex}{\mathbb{E}}  % expectation
@@ -85,6 +97,8 @@
 \providecommand{\GovSpend}{X}  % government-spending
 \providecommand{\PermGroFac}{\mathsf{G}}  % growth-factor
 \providecommand{\BalGroEndog}{\mathsf{G}}  % growth-factor-endogenous
+\providecommand{\PermGroFacRnd}{\Rnd{\PermGroFac}}  % growth-factor-realized
+\providecommand{\PermGroFacAdj}{\underline{\PermGroFac}}  % growth-factor-risk-adjusted
 \providecommand{\PermGroRte}{\mathsf{g}}  % growth-rate
 \providecommand{\balGroEndog}{\mathsf{g}}  % growth-rate-endogenous
 \providecommand{\Ham}{\mathcal{H}}  % hamiltonian
@@ -94,8 +108,10 @@
 \providecommand{\hCapProd}{\phi}  % human-capital-productivity
 \providecommand{\hNrm}{h}  % human-wealth
 \providecommand{\HNrm}{H}  % human-wealth-aggregate
+\providecommand{\HLvl}{\boldsymbol{H}}  % human-wealth-aggregate-level
 \providecommand{\hNrmCntn}{\hNrm_{\succ}}  % human-wealth-end-of-period
 \providecommand{\hNrmEnd}{{\hNrmCntn}}  % human-wealth-end-of-period-retired-name
+\providecommand{\hLvl}{\boldsymbol{h}}  % human-wealth-level
 \providecommand{\hNrmOpt}{\bar{h}}  % human-wealth-optimist
 \providecommand{\hNrmPes}{\underline{h}}  % human-wealth-pessimist
 \providecommand{\IncUnemp}{\xi_{\mathrm{u}}}  % income-unemployed
@@ -104,6 +120,7 @@
 \providecommand{\rfreeEff}{\mathring{\mathsf{r}}}  % interest-rate-survival
 \providecommand{\InvEPermShkInv}{{\PowMean_{-1}[\permShk]}}  % inv-e-perm-shk-inv
 \providecommand{\iNrm}{i}  % investment
+\providecommand{\INrm}{I}  % investment-aggregate
 \providecommand{\invSpendNet}{\xi}  % investment-spending-after-tax
 \providecommand{\itcRte}{\chi}  % investment-tax-credit
 \providecommand{\jobFindPrb}{\mathrm{find}}  % job-find-probability
@@ -120,25 +137,33 @@
 \providecommand{\leisure}{z}  % leisure
 \providecommand{\leiShare}{\zeta}  % leisure-share
 \providecommand{\lnat}{\ell}  % log
+\providecommand{\lcNrm}{\lnat\cNrm}  % log-consumption
 \providecommand{\logmNrmEx}{\boldsymbol{\mu}}  % log-excess-resources
 \providecommand{\GPRte}{\thorn_{\PermGroRte}}  % log-growth-patience-rate
 \providecommand{\GPRtehFix}{\thorn_{\WGroRtehFix}}  % log-growth-patience-rate-h-fixed
+\providecommand{\lPtyAgg}{\lnat\PtyAgg}  % log-productivity-output
+\providecommand{\lmNrm}{\lnat\mNrm}  % log-resources
+\providecommand{\RPRte}{\text{\thorn}_{\rfree}}  % log-return-patience-rate
 \providecommand{\TaxLump}{\mathsf{T}}  % lump-sum-tax
 \providecommand{\taxLump}{\mathsf{t}}  % lump-sum-tax-per-capita
 \providecommand{\TaxLev}{\TaxLvl}  % lump-sum-tax-retired-name
 \providecommand{\TaxLvl}{T}  % lump-sum-tax-retired-name-lvl
 \providecommand{\qMrg}{q}  % marginal-q
+\providecommand{\uP}{\mathrm{u}^{\prime}}  % marginal-utility
 \providecommand{\matchEff}{\mathrm{eff}}  % matching-efficiency
 \providecommand{\matchElas}{\varpi}  % matching-elasticity
 \providecommand{\MPC}{\kappa}  % mpc
 \providecommand{\MPCE}{\MPC^{\EmpLbl}}  % mpc-employed
 \providecommand{\MPCmax}{\overline{\kappa}}  % mpc-max
+\providecommand{\MPCmaxmax}{\overline{\overline{\MPC}}}  % mpc-max-limit
 \providecommand{\MPCmin}{\underline{\kappa}}  % mpc-min
+\providecommand{\MPCminmin}{\underline{\underline{\MPC}}}  % mpc-min-limit
 \providecommand{\PIHMPC}{\varkappa}  % mpc-pih
 \providecommand{\netInvFunc}{\pmb{\iota}}  % net-investment-function
 \providecommand{\netInvRte}{\iota}  % net-investment-rate
 \providecommand{\netWorth}{\mathsf{n}}  % net-worth
 \providecommand{\NetWorth}{\mathsf{N}}  % net-worth-aggregate
+\providecommand{\Nrml}{\mathcal{N}}  % normal-distribution
 \providecommand{\YNrm}{Y}  % output
 \providecommand{\paretoExp}{\varepsilon}  % pareto-exponent
 \providecommand{\APFac}{\textbf{Þ}}  % patience-abs
@@ -159,6 +184,7 @@
 \providecommand{\permShkNxt}{\psi\Nxt}  % permanent-shock-next
 \providecommand{\PopnGroFac}{\varXi}  % population-growth
 \providecommand{\PopnGroRte}{\ell\varXi}  % population-growth-rate
+\providecommand{\Mean}{{\mathbb{M}}}  % population-mean
 \providecommand{\PowMean}{{\mathcal{M}}}  % power-mean
 \providecommand{\PrecPrem}{{\mu^{*}}}  % precautionary-premium-kimball
 \providecommand{\PDV}{\mathbb{P}}  % present-value
@@ -172,10 +198,12 @@
 \providecommand{\prudEx}{\mathfrak{p}}  % prudence-excess
 \providecommand{\mBalLvl}{\check{m}}  % pseudo-target
 \providecommand{\Rnd}[1]{\tilde{#1}}  % random
+\providecommand{\Reals}{\mathbb{R}}  % real-numbers
 \providecommand{\kapRent}{\varkappa}  % rental-rate-capital
 \providecommand{\mNrm}{m}  % resources
 \providecommand{\mNrmE}{m^{\EmpLbl}}  % resources-employed
 \providecommand{\mNrmEx}{\ddot{m}}  % resources-excess
+\providecommand{\mLvl}{\boldsymbol{m}}  % resources-level
 \providecommand{\mNrmMin}{\underline{m}}  % resources-min
 \providecommand{\mNrmNxt}{m\Nxt}  % resources-next
 \providecommand{\mNrmNow}{m\Now}  % resources-now
@@ -184,9 +212,13 @@
 \providecommand{\RBoro}{\bar{\Rfree}}  % return-borrowing
 \providecommand{\Rfree}{\mathsf{R}}  % return-factor
 \providecommand{\RNrmByG}{\mathcal{R}}  % return-growth-ratio
+\providecommand{\RNrmByGRnd}{\Rnd{\mathcal{R}}}  % return-growth-ratio-realized
+\providecommand{\Rport}{\mathfrak{R}}  % return-portfolio
+\providecommand{\rport}{\mathfrak{r}}  % return-portfolio-log
 \providecommand{\revNet}{\pi}  % revenue-after-tax
 \providecommand{\RiskPrem}{{\pi^{*}}}  % risk-premium-pratt
 \providecommand{\SLvl}{\boldsymbol{S}}  % saving-aggregate
+\providecommand{\sLvl}{\boldsymbol{s}}  % saving-level
 \providecommand{\savRte}{\mathsf{s}}  % saving-rate
 \providecommand{\sepRte}{\mathrm{sep}}  % separation-rate
 \providecommand{\splurge}{\gimel}  % splurge
@@ -201,8 +233,11 @@
 \providecommand{\thorn}{\text{þ}}  % thorn-glyph
 \providecommand{\discRte}{\vartheta}  % time-preference-rate
 \providecommand{\discRteEff}{\mathring{\discRte}}  % time-preference-rate-survival
+\providecommand{\OLvl}{\boldsymbol{O}}  % total-wealth-aggregate-level
+\providecommand{\oLvl}{\boldsymbol{o}}  % total-wealth-level
 \providecommand{\tranShkAll}{\xi}  % transitory-shock-all
 \providecommand{\tranShkEmp}{\theta}  % transitory-shock-employed
+\providecommand{\tranShkEmpMax}{\overline{\tranShkEmp}}  % transitory-shock-employed-max
 \providecommand{\tranShkEmpMin}{\underline{\theta}}  % transitory-shock-employed-min
 \providecommand{\tranShkMin}{\underline{\xi}}  % transitory-shock-min
 \providecommand{\tranShkNxt}{\tranShkAll\Nxt}  % transitory-shock-next
@@ -212,6 +247,7 @@
 \providecommand{\UpdatePrb}{\varPi}  % update-prob
 \providecommand{\uFunc}{\mathrm{u}}  % utility-function
 \providecommand{\uFuncOuter}{\mathrm{f}}  % utility-outer
+\providecommand{\uPP}{\mathrm{u}^{\prime\prime}}  % utility-second-derivative
 \providecommand{\uPPP}{\mathrm{u}^{\prime\prime\prime}}  % utility-third-derivative
 \providecommand{\vacCost}{\mathrm{cst}}  % vacancy-cost
 \providecommand{\vacFillPrb}{\mathrm{fill}}  % vacancy-fill-probability
@@ -222,6 +258,8 @@
 \providecommand{\vCntn}{\mathrm{v}_{\succ}}  % value-function-end-of-period
 \providecommand{\VCntn}{\mathrm{V}_{\succ}}  % value-function-end-of-period-capital
 \providecommand{\vEndFunc}{{\vCntn}}  % value-function-end-of-period-retired-name
+\providecommand{\vFuncLvl}{\boldsymbol{\mathrm{v}}}  % value-function-level
+\providecommand{\vLvl}{\boldsymbol{v}}  % value-level
 \providecommand{\vMultUnemp}{\mathfrak{v}}  % value-multiplier-unemployed
 \providecommand{\vTrgNrm}{\hat{v}}  % value-target
 \providecommand{\wage}{\mathsf{w}}  % wage
